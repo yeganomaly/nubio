@@ -2,15 +2,15 @@
 
 import * as React from "react";
 import { cn } from "cn";
+import { DEFAULT_BLOB_SEED, makeBlob } from "@/lib/blob";
 
 export type GhostMood = "idle" | "happy" | "think" | "sleep" | "lost";
-
-export const GHOST_BODY_PATH =
-  "M95 6.5 C112 5.5 132 11 148 25 C162 36 171 52 173 72 C175 86 172 99 168 109 C166 117 164 121 161 122.5 C155 124.5 151 120 148.5 114 C145 105 137 97 125 95.5 C119 95 114 98 111 103 C104 116 96 131 88 145 C80 160 72 176 67.5 191 C64 201 62 211 56.5 213.5 C51 215 47.5 207 48 198 C50 184 52 164 52 144 C52 130 51 118 51 107 C51 88 53 72 58 58 C64 38 77 16 95 6.5 Z";
 
 type GhostProps = {
   mood?: GhostMood;
   className?: string;
+  /** blob seed — same seed = same deformed silhouette */
+  seed?: number;
   /** eyes follow the pointer on fine-pointer devices (disabled for reduced motion) */
   track?: boolean;
   /** very gentle idle drift — use on hero / CTA only */
@@ -19,18 +19,22 @@ type GhostProps = {
 };
 
 /**
- * NUBIO character — an understated "operator" ghost: minimal pill eyes, no blush,
- * no mouth. Reads calm and professional at small sizes and in product panels.
+ * NUBIO character — a random-looking "deformed" blob with two calm pill eyes.
+ * The silhouette is generated from a seed (see lib/blob.ts); no blush, no mouth.
  */
 export function Ghost({
   mood = "idle",
   className,
+  seed = DEFAULT_BLOB_SEED,
   track = false,
   float = false,
   title,
 }: GhostProps) {
   const svgRef = React.useRef<SVGSVGElement | null>(null);
   const eyesRef = React.useRef<SVGGElement | null>(null);
+  const blob = React.useMemo(() => makeBlob(seed), [seed]);
+  const fx = blob.face.x;
+  const fy = blob.face.y;
 
   React.useEffect(() => {
     if (!track) return;
@@ -82,6 +86,13 @@ export function Ghost({
   const closedHappy = mood === "happy";
   const sleeping = mood === "sleep";
   const eyeOffset = mood === "think" ? -1.4 : 0;
+  // eye centres (for the arc "closed" moods)
+  const lcx = fx + 5.2;
+  const lcy = fy + 8.75;
+  const rcx = fx + 33.2;
+  const rcy = fy + 6.75;
+  const dotX = blob.bbox.maxX;
+  const dotY = blob.bbox.minY;
 
   return (
     <svg
@@ -95,24 +106,53 @@ export function Ghost({
       focusable="false"
     >
       <g className={float ? "ghost-bob" : undefined}>
-        <path className="ghost-body" d={GHOST_BODY_PATH} />
+        <path className="ghost-body" d={blob.d} />
 
         {mood === "think" && (
           <g>
-            <circle className="ghost-dot" cx="155" cy="23" r="2.2" />
-            <circle className="ghost-dot" cx="163" cy="15" r="2.7" style={{ animationDelay: "180ms" }} />
-            <circle className="ghost-dot" cx="171" cy="7" r="3.2" style={{ animationDelay: "360ms" }} />
+            <circle className="ghost-dot" cx={dotX - 6} cy={dotY + 14} r="2.2" />
+            <circle
+              className="ghost-dot"
+              cx={dotX + 2}
+              cy={dotY + 5}
+              r="2.7"
+              style={{ animationDelay: "180ms" }}
+            />
+            <circle
+              className="ghost-dot"
+              cx={dotX + 9}
+              cy={dotY - 4}
+              r="3.2"
+              style={{ animationDelay: "360ms" }}
+            />
           </g>
         )}
         {sleeping && (
           <g>
-            <circle className="ghost-dot" cx="158" cy="25" r="2.6" />
-            <circle className="ghost-dot" cx="166" cy="16" r="3.4" style={{ animationDelay: "300ms" }} />
-            <circle className="ghost-dot" cx="175" cy="7" r="4.2" style={{ animationDelay: "600ms" }} />
+            <circle className="ghost-dot" cx={dotX - 4} cy={dotY + 16} r="2.6" />
+            <circle
+              className="ghost-dot"
+              cx={dotX + 3}
+              cy={dotY + 8}
+              r="3.4"
+              style={{ animationDelay: "300ms" }}
+            />
+            <circle
+              className="ghost-dot"
+              cx={dotX + 9} cy={dotY - 1}
+              r="4.2"
+              style={{ animationDelay: "600ms" }}
+            />
           </g>
         )}
         {mood === "lost" && (
-          <text x="152" y="36" fontSize="30" fontWeight="900" style={{ fill: "var(--pink)" }}>
+          <text
+            x={dotX + 6}
+            y={dotY + 44}
+            fontSize="28"
+            fontWeight="900"
+            style={{ fill: "var(--pink)" }}
+          >
             ؟
           </text>
         )}
@@ -120,23 +160,39 @@ export function Ghost({
         <g ref={eyesRef} data-ghost-eyes="">
           {closedHappy ? (
             <g className="ghost-blink">
-              <path className="ghost-line" d="M97.5 46.5 Q104.2 39.5 111 46.5" strokeWidth={3.2} />
-              <path className="ghost-line" d="M126 44.5 Q132.8 37.5 139.6 44.5" strokeWidth={3.2} />
+              <path
+                className="ghost-line"
+                d={`M${lcx - 6.7} ${lcy + 1.5} Q${lcx} ${lcy - 5.5} ${lcx + 6.7} ${lcy + 1.5}`}
+                strokeWidth={3.2}
+              />
+              <path
+                className="ghost-line"
+                d={`M${rcx - 6.7} ${rcy + 1.5} Q${rcx} ${rcy - 5.5} ${rcx + 6.7} ${rcy + 1.5}`}
+                strokeWidth={3.2}
+              />
             </g>
           ) : sleeping ? (
             <g>
-              <path className="ghost-line" d="M97.5 44 Q104.2 50 111 44" strokeWidth={3} />
-              <path className="ghost-line" d="M126 42 Q132.8 48 139.6 42" strokeWidth={3} />
+              <path
+                className="ghost-line"
+                d={`M${lcx - 6.7} ${lcy - 1} Q${lcx} ${lcy + 5} ${lcx + 6.7} ${lcy - 1}`}
+                strokeWidth={3}
+              />
+              <path
+                className="ghost-line"
+                d={`M${rcx - 6.7} ${rcy - 1} Q${rcx} ${rcy + 5} ${rcx + 6.7} ${rcy - 1}`}
+                strokeWidth={3}
+              />
             </g>
           ) : (
             <g transform={`translate(0 ${eyeOffset})`}>
               <g className="ghost-blink">
-                <rect className="ghost-eye" x="99" y="36" width="10.4" height="17.5" rx="5.2" />
-                <circle className="ghost-hi" cx="106.6" cy="41.4" r="1.5" />
+                <rect className="ghost-eye" x={fx} y={fy} width="10.4" height="17.5" rx="5.2" />
+                <circle className="ghost-hi" cx={fx + 7.6} cy={fy + 5.4} r="1.5" />
               </g>
               <g className="ghost-blink" style={{ animationDelay: "40ms" }}>
-                <rect className="ghost-eye" x="127.6" y="34" width="10.4" height="17.5" rx="5.2" />
-                <circle className="ghost-hi" cx="135.2" cy="39.4" r="1.5" />
+                <rect className="ghost-eye" x={fx + 28} y={fy - 2} width="10.4" height="17.5" rx="5.2" />
+                <circle className="ghost-hi" cx={fx + 35.6} cy={fy + 3.4} r="1.5" />
               </g>
             </g>
           )}
