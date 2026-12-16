@@ -63,31 +63,33 @@ export default function HomePage() {
 
       <main id="top">
         {/* Hero */}
-        <section className="overflow-hidden">
-          <div className="mx-auto grid w-full max-w-[1180px] items-center gap-12 px-4 pb-4 pt-12 sm:px-6 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14 lg:pt-20">
+        <section className="relative overflow-hidden bg-primary text-white">
+          <div
+            className="dot-grid pointer-events-none absolute inset-0 opacity-25"
+            aria-hidden="true"
+          />
+          <div className="relative mx-auto grid w-full max-w-[1180px] items-center gap-10 px-4 pb-2 pt-12 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-14">
             <div className="max-w-[620px]">
-              <span
-                className="reveal inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-[0.8rem] font-semibold text-accent-foreground"
-              >
+              <span className="reveal inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[0.8rem] font-semibold text-white">
                 <span className="size-2 rounded-full bg-pink" aria-hidden="true" />
                 آژانس هوش مصنوعی برای کسب و کار و کریتورها
               </span>
               <h1
-                className="reveal isolate mt-5 text-[clamp(2.1rem,4vw,3.3rem)] font-black leading-[1.35] tracking-[-0.02em]"
+                className="reveal isolate mt-5 text-[clamp(2.1rem,4vw,3.3rem)] font-black leading-[1.35] tracking-[-0.02em] text-white"
                 style={{ animationDelay: "70ms" }}
               >
                 کارهای تکراریت رو بسپار،
                 <br />
-                <span className="relative inline-block text-primary">
+                <span className="relative inline-block">
                   با AI جلوتر برو.
                   <span
-                    className="absolute inset-x-0 bottom-1 -z-10 h-3.5 rounded-md bg-pink/35"
+                    className="absolute inset-x-0 bottom-1 -z-10 h-3.5 rounded-md bg-pink/60"
                     aria-hidden="true"
                   />
                 </span>
               </h1>
               <p
-                className="reveal mt-4 max-w-[540px] text-[1.02rem] leading-[2] text-muted-foreground"
+                className="reveal mt-4 max-w-[540px] text-[1.02rem] leading-[2] text-white/75"
                 style={{ animationDelay: "140ms" }}
               >
                 از اتوماسیون کسب و کار و تولید محتوا تا مینی‌اپ تلگرامی و ایجنت مخصوص وکلا. یه تیم AI
@@ -97,7 +99,7 @@ export default function HomePage() {
                 className="reveal mt-7 flex flex-wrap items-center gap-2"
                 style={{ animationDelay: "210ms" }}
               >
-                <Button asChild size="lg">
+                <Button asChild size="lg" variant="secondary">
                   <Link href="/start">
                     اکانت من رو بساز
                     <span aria-hidden="true">←</span>
@@ -105,7 +107,7 @@ export default function HomePage() {
                 </Button>
                 <a
                   href="#services"
-                  className="inline-flex h-13 items-center rounded-xl px-3 text-[0.95rem] font-bold text-primary underline-offset-[6px] transition-colors duration-150 hover:text-primary-deep hover:underline"
+                  className="inline-flex h-13 items-center rounded-xl px-3 text-[0.95rem] font-bold text-white underline-offset-[6px] transition-colors duration-150 hover:text-[#ffd6e6] hover:underline"
                 >
                   دیدن خدمات
                 </a>
@@ -115,7 +117,7 @@ export default function HomePage() {
                 style={{ animationDelay: "280ms" }}
               >
                 {["ثبت نام در ۲ دقیقه", "بدون کارت بانکی", "پیشنهاد شخصی‌سازی‌شده"].map((t) => (
-                  <li key={t} className="relative ps-3.5 text-[0.8rem] text-muted-foreground">
+                  <li key={t} className="relative ps-3.5 text-[0.8rem] text-white/70">
                     <span
                       className="absolute start-0.5 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-pink"
                       aria-hidden="true"
@@ -127,24 +129,24 @@ export default function HomePage() {
             </div>
 
             <div
-              className="reveal mx-auto w-full max-w-[440px]"
+              className="reveal relative mx-auto w-[94%] max-w-[480px] sm:w-full"
               style={{ animationDelay: "160ms" }}
             >
               <HeroOrbit />
             </div>
           </div>
 
-          <div className="mx-auto mt-14 flex w-full max-w-[1180px] flex-wrap items-center gap-x-6 gap-y-3 border-t border-border px-4 py-5 sm:px-6">
-            <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
+          <div className="relative mx-auto mt-6 flex w-full max-w-[1180px] flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 px-4 py-5 sm:px-6">
+            <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-white">
               تخصص‌های ما
             </span>
             <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
               {SPECIALTIES.map((t) => (
                 <span
                   key={t}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-white/75"
                 >
-                  <span className="size-1.5 rounded-full bg-border" aria-hidden="true" />
+                  <span className="size-1.5 rounded-full bg-white/35" aria-hidden="true" />
                   {t}
                 </span>
               ))}

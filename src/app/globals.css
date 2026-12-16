@@ -207,12 +207,19 @@
 }
 .orbit {
   container-type: size;
-  --r: calc(50cqw - 6px);
+  --r: calc(50cqw - 4px);
   --spin: 0deg;
   animation: orbit-spin 42s linear infinite;
 }
 .orbit-card:hover .orbit {
   animation-play-state: paused;
+}
+.orbit-sat {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  transform: rotate(calc(var(--a) + var(--spin))) translateY(calc(-1 * var(--r)));
 }
 .orbit-item {
   translate: -50% -50%;
