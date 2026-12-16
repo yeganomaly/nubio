@@ -6,16 +6,16 @@ export default function NotFound() {
   return (
     <main className="grid min-h-screen place-items-center bg-background px-4 py-16">
       <div className="flex w-full max-w-md flex-col items-center text-center">
-        <div className="relative mb-2 flex size-[280px] items-center justify-center rounded-[2rem] bg-primary">
-          <div className="dot-grid pointer-events-none absolute inset-0 rounded-[2rem] opacity-50" aria-hidden="true" />
-          <Ghost mood="lost" float className="relative size-[220px]" />
+        <div className="relative mb-2 flex size-[240px] items-center justify-center overflow-hidden rounded-[2rem] bg-[#14112b]">
+          <div className="dot-grid pointer-events-none absolute inset-0 opacity-25" aria-hidden="true" />
+          <Ghost mood="lost" float className="relative size-[180px]" />
         </div>
         <p className="mt-6 text-xs font-bold text-primary">خطای ۴۰۴</p>
         <h1 className="mt-2 text-[clamp(1.5rem,4vw,2rem)] font-black leading-[1.5] tracking-[-0.02em]">
           این صفحه پیدا نشد
         </h1>
         <p className="mt-2 text-sm leading-8 text-muted-foreground">
-          شبح هم گشت و پیدایش نکرد. برگرد به خانه، بقیه‌اش رو درست می‌کنیم.
+          ایجنت هم گشت و پیدایش نکرد. برگرد به خانه، بقیه‌اش رو درست می‌کنیم.
         </p>
         <Button asChild size="lg" className="mt-6">
           <Link href="/">برگرد به خانه</Link>

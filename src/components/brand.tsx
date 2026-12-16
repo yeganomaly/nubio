@@ -19,8 +19,8 @@ export function Brand({
     >
       <span
         className={cn(
-          "block overflow-hidden bg-primary",
-          small ? "size-9 rounded-[10px]" : "size-10 rounded-xl"
+          "flex shrink-0 items-center justify-center overflow-hidden bg-[#14112b] p-[3px]",
+          small ? "size-9 rounded-[9px]" : "size-10 rounded-[11px]"
         )}
       >
         <Ghost className="size-full" />
@@ -34,7 +34,7 @@ export function Brand({
         >
           NUBIO
         </span>
-        <span className="text-[0.5rem] font-bold tracking-[0.16em] text-primary">
+        <span className="text-[0.5rem] font-bold tracking-[0.22em] text-muted-foreground">
           AI AGENCY
         </span>
       </span>

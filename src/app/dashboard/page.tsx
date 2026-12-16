@@ -147,7 +147,9 @@ export default function DashboardPage() {
         </TabsList>
 
         <div className="mt-auto hidden rounded-2xl border border-border bg-surface p-4 text-center lg:block">
-          <Ghost mood="idle" className="mx-auto mb-2.5 size-[72px]" />
+          <span className="mx-auto mb-3 flex size-[68px] items-center justify-center rounded-2xl bg-[#14112b] p-2">
+            <Ghost mood="idle" className="size-full" />
+          </span>
           <p className="mb-3 text-[0.78rem] leading-7 text-muted-foreground">
             گیر کردی؟ یه پیغام بده، خودمون جلوش می‌ایم.
           </p>
@@ -175,7 +177,7 @@ export default function DashboardPage() {
             <span className="hidden rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground sm:inline">
               {ROLE_LABEL[profile.role]}
             </span>
-            <span className="block size-9 overflow-hidden rounded-full bg-primary ring-2 ring-white outline outline-1 outline-border">
+            <span className="flex size-9 items-center justify-center overflow-hidden rounded-full bg-[#14112b] p-0.5 ring-2 ring-white outline outline-1 outline-border">
               <Ghost className="size-full" />
             </span>
             <Button variant="ghost" size="sm" onClick={handleLogout}>
@@ -200,10 +202,9 @@ export default function DashboardPage() {
                   {greeting}
                 </p>
               </div>
-              <Ghost
-                mood="happy"
-                className="hidden size-[96px] shrink-0 -rotate-4 sm:block"
-              />
+              <span className="hidden size-[84px] shrink-0 items-center justify-center rounded-2xl bg-[#14112b] p-3 sm:flex">
+                <Ghost mood="happy" className="size-full" />
+              </span>
             </div>
 
             <div className="mt-5 rounded-3xl border border-border bg-white p-5 sm:p-6">
@@ -400,7 +401,9 @@ export default function DashboardPage() {
 
             {orders.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-input bg-white px-6 py-14 text-center">
-                <Ghost mood="sleep" className="mx-auto mb-4 size-[108px]" />
+                <span className="mx-auto mb-4 flex size-[92px] items-center justify-center rounded-[1.4rem] bg-[#14112b] p-3">
+                  <Ghost mood="sleep" className="size-full" />
+                </span>
                 <h2 className="text-[1.05rem] font-extrabold leading-8">هنوز درخواستی نداری</h2>
                 <p className="mx-auto mt-1 max-w-sm text-[0.84rem] leading-8 text-muted-foreground">
                   از تب «همه خدمات» یه سرویس انتخاب کن، اولین درخواستت همین‌جا می‌ماند.

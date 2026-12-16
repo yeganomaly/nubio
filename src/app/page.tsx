@@ -12,6 +12,12 @@ import { SERVICES } from "@/lib/nubio";
 
 const SPECIALTIES = ["اتوماسیون", "پاسخگویی هوشمند", "تولید محتوا", "فروش خودکار", "ایجنت دانشی", "دیده‌شدن در AI"];
 
+const HERO_ROWS = [
+  { title: "ایجنت دایرکت", meta: "۳ پیام · پاسخ داده شد", dot: "bg-primary" },
+  { title: "مینی‌اپ تلگرامی", meta: "۱۲ سفارش امروز", dot: "bg-pink" },
+  { title: "ایجنت حقوقی", meta: "آماده · ۲۴/۷", dot: "bg-[#e4c85a]" },
+];
+
 const STEPS = [
   {
     title: "خودتو معرفی کن",
@@ -125,33 +131,55 @@ export default function HomePage() {
             </div>
 
             <div
-              className="reveal relative mx-auto w-full max-w-[440px]"
+              className="reveal relative mx-auto w-full max-w-[420px]"
               style={{ animationDelay: "160ms" }}
             >
-              <div className="relative flex aspect-[1/1.04] items-center justify-center rounded-[2rem] bg-primary p-7 sm:p-8">
-                <div
-                  className="dot-grid pointer-events-none absolute inset-0 rounded-[2rem] opacity-50"
-                  aria-hidden="true"
-                />
-                <Ghost
-                  mood="idle"
-                  track
-                  float
-                  title="کرکتر NUBIO: یه شبح سفید با گونه‌های صورتی"
-                  className="relative z-[1] size-[88%] drop-shadow-[5px_9px_0_rgba(20,17,43,0.22)]"
-                />
-                <span className="absolute -start-2 top-[9%] z-10 inline-flex -rotate-4 items-center gap-2 whitespace-nowrap rounded-full bg-white px-3.5 py-2 text-[0.72rem] font-bold text-foreground shadow-[4px_4px_0_rgba(20,17,43,0.3)] sm:text-[0.8rem]">
-                  <span className="size-2 rounded-full bg-pink" aria-hidden="true" />
-                  مینی اپ تلگرامی
-                </span>
-                <span className="absolute -end-2 top-[43%] z-10 inline-flex rotate-3 items-center gap-2 whitespace-nowrap rounded-full bg-white px-3.5 py-2 text-[0.72rem] font-bold text-foreground shadow-[4px_4px_0_rgba(20,17,43,0.3)] sm:text-[0.8rem]">
-                  <span className="size-2 rounded-full bg-[#e4c85a]" aria-hidden="true" />
-                  ایجنت حقوقی
-                </span>
-                <span className="absolute bottom-[8%] start-[1%] z-10 inline-flex -rotate-2 items-center gap-2 whitespace-nowrap rounded-full bg-white px-3.5 py-2 text-[0.72rem] font-bold text-foreground shadow-[4px_4px_0_rgba(20,17,43,0.3)] sm:text-[0.8rem]">
-                  <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
-                  سوشال منیجر
-                </span>
+              <div className="overflow-hidden rounded-3xl border border-border bg-white shadow-[8px_8px_0_var(--primary)]">
+                <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-[7px] bg-[#14112b] p-0.5">
+                      <Ghost className="size-full" />
+                    </span>
+                    <div className="leading-tight">
+                      <p className="text-[0.76rem] font-extrabold">ایجنت NUBIO</p>
+                      <p className="text-[0.62rem] text-muted-foreground">۳ سرویس در حال کار</p>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-2.5 py-1 text-[0.62rem] font-bold text-foreground">
+                    <i className="size-1.5 rounded-full bg-[#2fbf71]" aria-hidden="true" /> آنلاین
+                  </span>
+                </div>
+
+                <div className="p-3">
+                  <div className="relative flex h-[186px] items-end justify-center overflow-hidden rounded-2xl bg-[#14112b]">
+                    <div
+                      className="dot-grid pointer-events-none absolute inset-0 opacity-25"
+                      aria-hidden="true"
+                    />
+                    <Ghost
+                      mood="idle"
+                      track
+                      float
+                      title="کرکتر NUBIO"
+                      className="relative z-[1] h-[94%] w-auto"
+                    />
+                  </div>
+
+                  <ul className="mt-2.5 grid gap-1.5">
+                    {HERO_ROWS.map((row) => (
+                      <li
+                        key={row.title}
+                        className="flex items-center justify-between gap-2 rounded-xl border border-border bg-white px-3 py-2"
+                      >
+                        <span className="inline-flex min-w-0 items-center gap-2 text-[0.72rem] font-bold">
+                          <i className={`size-1.5 shrink-0 rounded-full ${row.dot}`} aria-hidden="true" />
+                          <span className="truncate">{row.title}</span>
+                        </span>
+                        <span className="shrink-0 text-[0.62rem] text-muted-foreground">{row.meta}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -386,10 +414,9 @@ export default function HomePage() {
               <Button asChild variant="secondary" size="lg" className="relative z-10 w-full lg:ms-auto lg:w-auto">
                 <Link href="/start">شروع رایگان</Link>
               </Button>
-              <Ghost
-                mood="happy"
-                className="relative z-10 hidden size-[144px] shrink-0 -rotate-6 lg:block"
-              />
+              <span className="relative z-10 hidden size-[112px] shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 p-3 lg:flex">
+                <Ghost mood="idle" className="size-full" />
+              </span>
             </div>
           </div>
         </section>
