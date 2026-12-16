@@ -161,13 +161,11 @@ function StartWizard({ initialProfile }: { initialProfile: Profile | null }) {
 
       <main className="flex flex-1 items-start justify-center px-4 py-8 sm:py-12">
         <div className="panel-shadow relative w-full max-w-[760px] rounded-[2rem] border border-border bg-white p-6 sm:p-10 md:p-12">
-          <span className="absolute -top-[46px] start-8 hidden size-[84px] items-center justify-center rounded-2xl bg-[#14112b] p-2.5 shadow-[5px_5px_0_rgba(20,17,43,0.14)] sm:flex">
-            <Ghost
-              key={step}
-              mood={step === 1 ? "idle" : step === 2 ? "think" : "happy"}
-              className="size-full"
-            />
-          </span>
+          <Ghost
+            key={step}
+            mood={step === 1 ? "idle" : step === 2 ? "think" : "happy"}
+            className="absolute -top-[54px] start-9 hidden size-[96px] rotate-2 sm:block"
+          />
           {/* Step 1 */}
           {step === 1 && (
             <section key="step-1" className="step-swap">

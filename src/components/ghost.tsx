@@ -14,14 +14,14 @@ type GhostProps = {
   className?: string;
   /** eyes follow the pointer on fine-pointer devices (disabled for reduced motion) */
   track?: boolean;
-  /** very gentle idle drift — use on hero / CTA only */
+  /** gentle idle float — use on hero / CTA only */
   float?: boolean;
   title?: string;
 };
 
 /**
- * NUBIO character — the original ghost silhouette with two calm pill eyes
- * (no blush, no mouth). Calm blink, gentle drift, eyes follow the pointer.
+ * NUBIO character — the original v1 ghost: glossy tilted eyes, pink cheeks,
+ * a small smile, gentle blink + bob.
  */
 export function Ghost({
   mood = "idle",
@@ -68,8 +68,8 @@ export function Ghost({
         (e.clientX - (r.left + r.width / 2)) / Math.max(1, window.innerWidth / 2);
       const ny =
         (e.clientY - (r.top + r.height * 0.42)) / Math.max(1, window.innerHeight / 2);
-      tx = Math.max(-1, Math.min(1, nx)) * 2.1;
-      ty = Math.max(-1, Math.min(1, ny)) * 1.5;
+      tx = Math.max(-1, Math.min(1, nx)) * 2.6;
+      ty = Math.max(-1, Math.min(1, ny)) * 1.9;
       if (!raf) raf = requestAnimationFrame(tick);
     };
 
@@ -82,7 +82,7 @@ export function Ghost({
 
   const closedHappy = mood === "happy";
   const sleeping = mood === "sleep";
-  const eyeOffset = mood === "think" ? -1.4 : 0;
+  const eyeOffset = mood === "think" ? -1.8 : 0;
 
   return (
     <svg
@@ -113,35 +113,58 @@ export function Ghost({
           </g>
         )}
         {mood === "lost" && (
-          <text x="152" y="36" fontSize="30" fontWeight="900" style={{ fill: "var(--pink)" }}>
+          <text x="153" y="36" fontSize="30" fontWeight="900" style={{ fill: "var(--primary)" }}>
             ؟
           </text>
         )}
 
+        <circle className="ghost-cheek" cx="98.7" cy="60" r="5.9" />
+        <circle className="ghost-cheek" cx="141.6" cy="52.1" r="5.1" />
+
         <g ref={eyesRef} data-ghost-eyes="">
           {closedHappy ? (
-            <g className="ghost-blink">
-              <path className="ghost-line" d="M97.5 46.5 Q104.2 39.5 111 46.5" strokeWidth={3.2} />
-              <path className="ghost-line" d="M126 44.5 Q132.8 37.5 139.6 44.5" strokeWidth={3.2} />
-            </g>
+            <>
+              <path className="ghost-line" d="M96 47 Q104 38.5 112 47" strokeWidth={3.4} />
+              <path className="ghost-line" d="M125 44 Q133 35.5 141 44" strokeWidth={3.4} />
+            </>
           ) : sleeping ? (
-            <g>
-              <path className="ghost-line" d="M97.5 44 Q104.2 50 111 44" strokeWidth={3} />
-              <path className="ghost-line" d="M126 42 Q132.8 48 139.6 42" strokeWidth={3} />
-            </g>
+            <>
+              <path className="ghost-line" d="M96 45 Q104 51.5 112 45" strokeWidth={3.2} />
+              <path className="ghost-line" d="M125 42 Q133 48.5 141 42" strokeWidth={3.2} />
+            </>
           ) : (
             <g transform={`translate(0 ${eyeOffset})`}>
-              <g className="ghost-blink">
-                <rect className="ghost-eye" x="99" y="36" width="10.4" height="17.5" rx="5.2" />
-                <circle className="ghost-hi" cx="106.6" cy="41.4" r="1.5" />
+              <g transform="rotate(-12 104.3 45.4)">
+                <g className="ghost-blink">
+                  <rect className="ghost-eye" x="98.1" y="35.8" width="12.4" height="19.2" rx="6.2" />
+                  <ellipse className="ghost-shine" cx="104.3" cy="51" rx="4.6" ry="3.2" />
+                  <ellipse className="ghost-hi" cx="107.5" cy="40.2" rx="2.1" ry="3.1" />
+                  <rect className="ghost-hi" x="100.3" y="48.2" width="2.4" height="4.6" rx="1.2" opacity=".85" />
+                </g>
               </g>
-              <g className="ghost-blink" style={{ animationDelay: "40ms" }}>
-                <rect className="ghost-eye" x="127.6" y="34" width="10.4" height="17.5" rx="5.2" />
-                <circle className="ghost-hi" cx="135.2" cy="39.4" r="1.5" />
+              <g transform="rotate(-10 133.1 42.5)">
+                <g className="ghost-blink" style={{ animationDelay: "40ms" }}>
+                  <rect className="ghost-eye" x="127.1" y="32.8" width="12" height="19.4" rx="6" />
+                  <ellipse className="ghost-shine" cx="133.1" cy="48.2" rx="4.4" ry="3.1" />
+                  <ellipse className="ghost-hi" cx="136" cy="37.6" rx="2.1" ry="3.2" />
+                  <rect className="ghost-hi" x="129.6" y="44" width="2.3" height="4.4" rx="1.15" opacity=".85" />
+                </g>
               </g>
             </g>
           )}
         </g>
+
+        {mood === "happy" ? (
+          <path className="ghost-line" d="M116.5 55 Q122 65 127.5 55" strokeWidth={2.6} />
+        ) : mood === "think" ? (
+          <circle className="ghost-eye" cx="122" cy="60" r="1.7" />
+        ) : sleeping ? (
+          <path className="ghost-line" d="M118.5 58.5 Q122 61 125.5 58.5" strokeWidth={2} />
+        ) : mood === "lost" ? (
+          <path className="ghost-line" d="M116 58 q3 -3.4 6 0 q3 3.4 6 0" strokeWidth={2} />
+        ) : (
+          <path className="ghost-line" d="M119 57 Q122.3 62 125.6 57.4" strokeWidth={2.2} />
+        )}
       </g>
     </svg>
   );

@@ -146,8 +146,14 @@
   stroke: rgba(20, 17, 43, 0.1);
   stroke-width: 1.2;
 }
+.ghost-cheek {
+  fill: #ff6fa5;
+}
 .ghost-eye {
   fill: #1b1730;
+}
+.ghost-shine {
+  fill: #3b3569;
 }
 .ghost-hi {
   fill: #fff;
@@ -160,18 +166,18 @@
 .ghost-blink {
   transform-box: fill-box;
   transform-origin: center;
-  animation: ghost-blink 7.2s var(--ease-out) infinite;
+  animation: ghost-blink 5.4s var(--ease-out) infinite;
 }
 @keyframes ghost-blink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95% { transform: scaleY(0.1); }
+  0%, 91%, 100% { transform: scaleY(1); }
+  94.5% { transform: scaleY(0.12); }
 }
 .ghost-bob {
-  animation: ghost-bob 7s ease-in-out infinite;
+  animation: ghost-bob 6s ease-in-out infinite;
 }
 @keyframes ghost-bob {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
+  50% { transform: translateY(-4px); }
 }
 .ghost-dot {
   animation: ghost-dot 2.4s ease-in-out infinite;
