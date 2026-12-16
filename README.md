@@ -1,42 +1,54 @@
-# NUBIO — AI Agency
+# NUBIO — AI Agency (Next.js)
 
-سایت آژانس هوش مصنوعی **NUBIO**: لندینگ فارسی (RTL) + ثبت‌نام شخصی‌سازی‌شده + داشبورد شخصی.
+سایت آژانس هوش مصنوعی **NUBIO**: لندینگ فارسی RTL، ثبت‌نام سه‌مرحله‌ای شخصی‌سازی‌شده و داشبورد شخصی — بازنویسی‌شده روی استک `site-stack-v1`.
 
-> دموی زنده: https://yeganomaly.github.io/nubio/
+> دموی زنده (نسخه منتشرشده): https://yeganomaly.github.io/nubio/
 
-## امکانات
+## استک و نسخه‌ها
 
-- **لندینگ فلت و ریسپانسیو**: هیرو با کرکتر برند، خدمات به‌صورت bento، پکیج‌های مقایسه‌ای، مراحل همکاری و CTA.
-- **ثبت‌نام ۳ مرحله‌ای**: انتخاب نقش (کریتور / صاحب کسب‌وکار) ← دو سوال جزئیات مخصوص همان نقش ← ساخت اکانت.
-- **داشبورد شخصی**: پیشنهاد سرویس‌ها، ابزارها و چک‌لیست بر اساس جواب‌های کاربر؛ تب‌های خدمات، درخواست‌ها و تنظیمات.
-- **ثبت درخواست**: مدال سفارش سرویس + لیست درخواست‌ها با حالت خالی.
-- **ماندگاری**: پروفایل، درخواست‌ها و چک‌لیست در `localStorage` ذخیره می‌شوند (خروج/ورود مجدد و ویرایش جواب‌ها فعال است).
-- **فونت**: Estedad (استعداد) از Fontsource/jsDelivr.
+| لایه | انتخاب | نسخه |
+|---|---|---|
+| فریم‌ورک | Next.js App Router (static export) | 16.5.2 |
+| UI runtime | React | 19.3.1 |
+| زبان | TypeScript (strict) | ^5 |
+| استایل | Tailwind CSS + `tw-animate-css` | 4.3.3 / ^1.5.0 |
+| کامپوننت | shadcn/ui (style: `radix-nova`, `rtl: true`) روی `radix-ui` | 4.24.1 / ^1.8.4 |
+| آیکون | `lucide-react` | ^1.93.0 |
+| موشن | `motion` (برای springs/layout در آینده؛ انیمیشن‌های فعلی CSS هستند) | ^15.0.3 |
+| Toast | `sonner` | ^2.0.8 |
+| فونت | Estedad Variable — `@fontsource-variable/estedad` (self-hosted woff2، بدون CDN) | ^5.3.1 |
 
-## اجرای محلی
+## اجرا
 
 ```bash
-git clone https://github.com/yeganomaly/nubio.git
-cd nubio
-python3 -m http.server 8899
-# http://127.0.0.1:8899
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # خروجی استاتیک در out/
+npm run lint
+npx tsc --noEmit
 ```
 
-یا فایل `index.html` را مستقیم در مرورگر باز کنید.
+## مسیرها
 
-## ساختار
+- `/` — لندینگ (هیرو، خدمات bento، پکیج‌ها، مراحل کار، CTA)
+- `/start/` — ثبت‌نام/ویرایش پروفایل: نقش → دو سوال → ساخت اکانت
+- `/dashboard/` — داشبورد شخصی: خلاصه، همه خدمات، درخواست‌ها، تنظیمات
 
+داده‌ها فقط در `localStorage` مرورگر ذخیره می‌شوند (`nubio.profile.v1`، `nubio.orders.v1`، `nubio.checks.v1`).
+
+## انتشار روی GitHub Pages (زیرمسیر `/nubio`)
+
+با هر push روی برنچ `main`، ورک‌فلو `.github/workflows/deploy.yml` خودش lint و typecheck را اجرا می‌کند، با `NEXT_BASE_PATH=/nubio` بیلد استاتیک می‌گیرد و خروجی `out/` را روی GitHub Pages منتشر می‌کند (Pages روی حالت GitHub Actions تنظیم است).
+
+بیلد دستی:
+
+```bash
+NEXT_BASE_PATH=/nubio npm run build
 ```
-index.html      ساختار لندینگ، ثبت‌نام و داشبورد
-styles.css      دیزاین‌سیستم فلت (بنفش، کرم، صورتی)، ریسپانسیو
-app.js          منطق ویزارد، شخصی‌سازی پیشنهادها، درخواست‌ها و ذخیره‌سازی
-assets/         کرکتر برند
-```
 
-## تکنولوژی
+## تصمیم‌های طراحی و موشن
 
-HTML، CSS و JavaScript خالص — بدون فریم‌ورک، بدون مرحله بیلد.
-
-## نکته
-
-این پروژه یک نمونهٔ فرانت‌اند است: احراز هویت واقعی یا بک‌اند ندارد و داده‌ها فقط در مرورگر همان دستگاه ذخیره می‌شوند.
+- توکن‌های معنایی در `src/app/globals.css` (بنفش `#5a34d7`، کرم `#f4f2e8`، صورتی `#ff6fa5`، ink `#14112b`)؛ کنتراست AA برای متن‌ها و وضعیت‌ها.
+- یک لحظه موشن هماهنگ در هر صفحه: ریویل هیرو با stagger (CSS keyframes، فقط transform/opacity)؛ تعویض مرحله ویزارد و تب‌ها ۲۲۰ms؛ دیالوگ ۲۰۰ms؛ فیدبک فشردن دکمه ۱۵۰ms با `scale(0.97)`.
+- حرکت‌های hover فقط داخل `@media (hover: hover) and (pointer: fine)`؛ `prefers-reduced-motion` حرکت را حذف و فید را نگه می‌دارد.
+- RTL کامل: `dir="rtl"` روی `html`، `dir="rtl"` روی Radix Tabs، ویژگی‌های منطقی Tailwind (`ps/pe/ms/me/start/end`).
