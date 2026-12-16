@@ -56,6 +56,13 @@ NEXT_BASE_PATH=/nubio npm run build
 
 `CATEGORIES` در `src/lib/nubio.ts` شامل ۸ دسته و ۵۸ سرویس است (پاسخگویی و فروش، اتوماسیون کسب‌وکار، ایجنت‌های تخصصی و دانشی، محتوا و برند، تجارت الکترونیک، کریتورها و اینفلوئنسرها، دیده‌شدن و وب، زیرساخت و عملیات). کامپوننت `src/components/service-catalog.tsx` این دسته‌ها را با Radix Tabs (RTL) در بخش `#catalog` لندینگ و تب «همه خدمات» داشبورد نمایش می‌دهد و برای هر دسته دکمه «درخواست مشاوره» دارد.
 
+## دموی کوچیک هر سرویس
+
+روی هر سرویس در کاتالوگ (`src/components/service-catalog.tsx`) که بزنی، دیالوگ `ServiceDemoDialog` باز می‌شه و دموی تعاملی کوچیکش رو نشون می‌ده:
+- داده‌ها: `src/lib/service-demos.ts` — برای هر ۵۸ عنوان سرویس یک `DemoSpec` (انواع: chat، voice، workflow، docs، generate، calendar، stats، showcase، geo، pipeline، inbox، miniapp).
+- رندر: `src/components/service-demo-kit.tsx` (کامپوننت‌های تعاملی با تایمر و RTL) و `src/components/service-demo-dialog.tsx` (پوستهٔ دیالوگ + دکمهٔ «همین رو برای من بساز» که دیالوگ درخواست را باز می‌کند).
+- اگر برای سرویسی demo تعریف نشده باشد، دیالوگ باز نمی‌شود؛ برای اضافه‌کردن سرویس جدید کافیه یک ورودی در `SERVICE_DEMOS` با کلید دقیق عنوان سرویس اضافه شود.
+
 ## تصمیم‌های طراحی و موشن
 
 - توکن‌های معنایی در `src/app/globals.css` (بنفش `#5a34d7`، کرم `#f4f2e8`، صورتی `#ff6fa5`، ink `#14112b`)؛ کنتراست AA برای متن‌ها و وضعیت‌ها.
