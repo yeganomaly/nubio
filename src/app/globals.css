@@ -194,6 +194,54 @@
   }
 }
 
+/* ---------- hero orbit ---------- */
+@property --spin {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+@keyframes orbit-spin {
+  to {
+    --spin: 360deg;
+  }
+}
+.orbit {
+  container-type: size;
+  --r: calc(50cqw - 6px);
+  --spin: 0deg;
+  animation: orbit-spin 42s linear infinite;
+}
+.orbit-card:hover .orbit {
+  animation-play-state: paused;
+}
+.orbit-item {
+  translate: -50% -50%;
+  transform:
+    rotate(calc(var(--a) + var(--spin)))
+    translateY(calc(-1 * var(--r)))
+    rotate(calc(-1 * (var(--a) + var(--spin))));
+  transform-origin: center;
+  will-change: transform;
+  transition:
+    scale 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out),
+    background-color 0.16s ease;
+}
+.orbit-item:hover,
+.orbit-item:focus-visible {
+  scale: 1.16;
+  z-index: 10;
+  box-shadow: 5px 5px 0 rgba(20, 17, 43, 0.36);
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit {
+    animation: none;
+  }
+  .orbit-item {
+    transition: none;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;

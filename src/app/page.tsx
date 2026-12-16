@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { Ghost } from "@/components/ghost";
+import { HeroOrbit } from "@/components/hero-orbit";
 import { MiniAppDemo } from "@/components/mini-app-demo";
 import { RequestButton } from "@/components/request-button";
 import { ServiceCatalog } from "@/components/service-catalog";
@@ -126,34 +127,10 @@ export default function HomePage() {
             </div>
 
             <div
-              className="reveal relative mx-auto w-full max-w-[440px]"
+              className="reveal mx-auto w-full max-w-[440px]"
               style={{ animationDelay: "160ms" }}
             >
-              <div className="relative flex aspect-[1/1.04] items-center justify-center rounded-[2rem] bg-primary p-7 sm:p-8">
-                <div
-                  className="dot-grid pointer-events-none absolute inset-0 rounded-[2rem] opacity-50"
-                  aria-hidden="true"
-                />
-                <Ghost
-                  mood="idle"
-                  track
-                  float
-                  title="کرکتر NUBIO: یه شبح سفید با گونه‌های صورتی"
-                  className="relative z-[1] size-[88%] drop-shadow-[5px_9px_0_rgba(20,17,43,0.22)]"
-                />
-                <span className="absolute -start-2 top-[9%] z-10 inline-flex -rotate-4 items-center gap-2 whitespace-nowrap rounded-full bg-white px-3.5 py-2 text-[0.72rem] font-bold text-foreground shadow-[4px_4px_0_rgba(20,17,43,0.3)] sm:text-[0.8rem]">
-                  <span className="size-2 rounded-full bg-pink" aria-hidden="true" />
-                  مینی اپ تلگرامی
-                </span>
-                <span className="absolute -end-2 top-[43%] z-10 inline-flex rotate-3 items-center gap-2 whitespace-nowrap rounded-full bg-white px-3.5 py-2 text-[0.72rem] font-bold text-foreground shadow-[4px_4px_0_rgba(20,17,43,0.3)] sm:text-[0.8rem]">
-                  <span className="size-2 rounded-full bg-[#e4c85a]" aria-hidden="true" />
-                  ایجنت حقوقی
-                </span>
-                <span className="absolute bottom-[8%] start-[1%] z-10 inline-flex -rotate-2 items-center gap-2 whitespace-nowrap rounded-full bg-white px-3.5 py-2 text-[0.72rem] font-bold text-foreground shadow-[4px_4px_0_rgba(20,17,43,0.3)] sm:text-[0.8rem]">
-                  <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
-                  سوشال منیجر
-                </span>
-              </div>
+              <HeroOrbit />
             </div>
           </div>
 
