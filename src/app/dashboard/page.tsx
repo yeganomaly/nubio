@@ -402,7 +402,7 @@ export default function DashboardPage() {
             {orders.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-input bg-white px-6 py-14 text-center">
                 <span className="mx-auto mb-4 flex size-[92px] items-center justify-center rounded-[1.4rem] bg-[#14112b] p-3">
-                  <Ghost mood="sleep" seed={16} className="size-full" />
+                  <Ghost mood="sleep" className="size-full" />
                 </span>
                 <h2 className="text-[1.05rem] font-extrabold leading-8">هنوز درخواستی نداری</h2>
                 <p className="mx-auto mt-1 max-w-sm text-[0.84rem] leading-8 text-muted-foreground">

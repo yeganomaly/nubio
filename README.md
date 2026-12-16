@@ -47,8 +47,7 @@ NEXT_BASE_PATH=/nubio npm run build
 
 ## کرکتر زنده، دموی تعاملی و OG
 
-- `src/lib/blob.ts`: ژنراتور فرم دفرمه/ارگانیک کرکتر (Catmull-Rom روی ۱۱ نقطه با هارمونیک‌های تصادفی + یک لوب دنباله‌مانند)، deterministic بر اساس seed (`makeBlob(seed)`، `DEFAULT_BLOB_SEED = 4`).
-- `src/components/ghost.tsx`: کرکتر NUBIO با همان چشم‌های کپسولی روی فرم دفرمه؛ prop جدید `seed` (پیش‌فرض ۴؛ ۴۰۴ از seed 13 و حالت خالی داشبورد از seed 16 استفاده می‌کند). حالت‌های `idle | happy | think | sleep | lost`، بدون لپ/دهان، پلک‌زدن آرام (۷.۲s)، شنا کردن ملایم، و دنبال‌کردن نشانگر موس فقط روی دسکتاپ و بدون `prefers-reduced-motion`.
+- `src/components/ghost.tsx`: کرکتر NUBIO با سیلوئت اصلی شبح (ورژن اول) و چشم‌های کپسولی ساده — بدون لپ صورتی و بدون دهان؛ حالت‌های `idle | happy | think | sleep | lost`، پلک‌زدن آرام (۷.۲s)، شنا کردن ملایم، و دنبال‌کردن نشانگر موس فقط روی دسکتاپ و بدون `prefers-reduced-motion`.
 - کرکتر همیشه داخل پلاک سرمه‌ای (`#14112b`) نمایش داده می‌شود: لوگو (`brand.tsx`)، پنل «ایجنت NUBIO» در هیرو، CTA، ثبت‌نام، داشبورد (خوش‌آمد/حالت خالی) و صفحه ۴۰۴. آیکون سایت `src/app/icon.svg` است و OG (`public/og.png`، پس‌زمینهٔ تیره) از قالب `~/.hermes/cache/scratch/og.html` رندر می‌شود.
 - `src/components/mini-app-demo.tsx`: ماکت تعاملی مینی‌اپ تلگرامی؛ کاربر می‌تواند قیمت بپرسد، موجودی بگیرد، سفارش بدهد و پرداخت را ببیند (سناریوی نمونه، کاملاً کلاینتی).
 - `public/og.png` (۱۲۰۰×۶۳۰) + متادیتای Open Graph/Twitter در `layout.tsx`.

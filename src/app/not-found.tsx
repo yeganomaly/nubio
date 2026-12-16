@@ -8,7 +8,7 @@ export default function NotFound() {
       <div className="flex w-full max-w-md flex-col items-center text-center">
         <div className="relative mb-2 flex size-[240px] items-center justify-center overflow-hidden rounded-[2rem] bg-[#14112b]">
           <div className="dot-grid pointer-events-none absolute inset-0 opacity-25" aria-hidden="true" />
-          <Ghost mood="lost" float seed={13} className="relative size-[180px]" />
+          <Ghost mood="lost" float className="relative size-[180px]" />
         </div>
         <p className="mt-6 text-xs font-bold text-primary">خطای ۴۰۴</p>
         <h1 className="mt-2 text-[clamp(1.5rem,4vw,2rem)] font-black leading-[1.5] tracking-[-0.02em]">
