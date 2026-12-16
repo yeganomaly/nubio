@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Check, Clapperboard, Store, X } from "lucide-react";
 import { toast } from "sonner";
 import { Brand } from "@/components/brand";
+import { Ghost } from "@/components/ghost";
 import { useSite } from "@/components/site-provider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -159,7 +160,12 @@ function StartWizard({ initialProfile }: { initialProfile: Profile | null }) {
       <TopBar step={step} />
 
       <main className="flex flex-1 items-start justify-center px-4 py-8 sm:py-12">
-        <div className="panel-shadow w-full max-w-[760px] rounded-[2rem] border border-border bg-white p-6 sm:p-10 md:p-12">
+        <div className="panel-shadow relative w-full max-w-[760px] rounded-[2rem] border border-border bg-white p-6 sm:p-10 md:p-12">
+          <Ghost
+            key={step}
+            mood={step === 1 ? "idle" : step === 2 ? "think" : "happy"}
+            className="absolute -top-[54px] start-9 hidden size-[96px] rotate-2 sm:block"
+          />
           {/* Step 1 */}
           {step === 1 && (
             <section key="step-1" className="step-swap">

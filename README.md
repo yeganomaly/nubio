@@ -38,13 +38,19 @@ npx tsc --noEmit
 
 ## انتشار روی GitHub Pages (زیرمسیر `/nubio`)
 
-با هر push روی برنچ `main`، ورک‌فلو `.github/workflows/deploy.yml` خودش lint و typecheck را اجرا می‌کند، با `NEXT_BASE_PATH=/nubio` بیلد استاتیک می‌گیرد و خروجی `out/` را روی GitHub Pages منتشر می‌کند (Pages روی حالت GitHub Actions تنظیم است).
-
-بیلد دستی:
-
 ```bash
 NEXT_BASE_PATH=/nubio npm run build
+# سپس محتویات out/ را روی برنچ Pages قرار بده (فایل public/.nojekyll هم داخل خروجی هست)
 ```
+
+`next.config.ts` خروجی را `output: "export"` با `trailingSlash: true` می‌گیرد و `basePath` را از `NEXT_BASE_PATH` می‌خواند؛ آدرس‌دهی عکس‌ها هم از همان متغیر استفاده می‌کند.
+
+## کرکتر زنده، دموی تعاملی و OG
+
+- `src/components/ghost.tsx`: نسخه برداری (SVG) از کرکتر NUBIO با حالت‌های `idle | happy | think | sleep | lost`، پلک‌زدن، شنا کردن آرام، و دنبال‌کردن نشانگر موس فقط روی دسکتاپ (pointer دقیق) و بدون `prefers-reduced-motion`.
+- کرکتر در لوگو، هیرو، CTA، ثبت‌نام (همراه مرحله‌ها)، داشبورد (خوش‌آمد/حالت خالی) و صفحه ۴۰۴ استفاده می‌شود.
+- `src/components/mini-app-demo.tsx`: ماکت تعاملی مینی‌اپ تلگرامی؛ کاربر می‌تواند قیمت بپرسد، موجودی بگیرد، سفارش بدهد و پرداخت را ببیند (سناریوی نمونه، کاملاً کلاینتی).
+- `public/og.png` (۱۲۰۰×۶۳۰) + متادیتای Open Graph/Twitter در `layout.tsx`.
 
 ## تصمیم‌های طراحی و موشن
 

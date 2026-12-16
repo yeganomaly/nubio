@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
@@ -13,6 +12,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { Brand } from "@/components/brand";
+import { Ghost } from "@/components/ghost";
 import { RequestButton } from "@/components/request-button";
 import { ServiceIcon } from "@/components/service-icon";
 import { useSite } from "@/components/site-provider";
@@ -28,8 +28,6 @@ import {
   toolsFor,
   type Checks,
 } from "@/lib/nubio";
-
-const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 type Tab = "overview" | "services" | "orders" | "settings";
 
@@ -148,13 +146,7 @@ export default function DashboardPage() {
         </TabsList>
 
         <div className="mt-auto hidden rounded-2xl border border-border bg-surface p-4 text-center lg:block">
-          <Image
-            src={`${base}/mascot.jpeg`}
-            alt=""
-            width={128}
-            height={128}
-            className="mx-auto mb-2.5 size-16 rounded-2xl object-cover object-[center_22%]"
-          />
+          <Ghost mood="idle" className="mx-auto mb-2.5 size-[72px]" />
           <p className="mb-3 text-[0.78rem] leading-7 text-muted-foreground">
             گیر کردی؟ یه پیغام بده، خودمون جلوش می‌ایم.
           </p>
@@ -183,13 +175,7 @@ export default function DashboardPage() {
               {ROLE_LABEL[profile.role]}
             </span>
             <span className="block size-9 overflow-hidden rounded-full bg-primary ring-2 ring-white outline outline-1 outline-border">
-              <Image
-                src={`${base}/mascot.jpeg`}
-                alt=""
-                width={72}
-                height={72}
-                className="size-full object-cover object-[center_20%]"
-              />
+              <Ghost className="size-full" />
             </span>
             <Button variant="ghost" size="sm" onClick={handleLogout}>
               <LogOut className="size-4" aria-hidden="true" />
@@ -213,12 +199,9 @@ export default function DashboardPage() {
                   {greeting}
                 </p>
               </div>
-              <Image
-                src={`${base}/mascot.jpeg`}
-                alt=""
-                width={168}
-                height={168}
-                className="hidden size-[84px] shrink-0 -rotate-4 rounded-[1.25rem] object-cover object-[center_22%] sm:block"
+              <Ghost
+                mood="happy"
+                className="hidden size-[96px] shrink-0 -rotate-4 sm:block"
               />
             </div>
 
@@ -409,13 +392,7 @@ export default function DashboardPage() {
 
             {orders.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-input bg-white px-6 py-14 text-center">
-                <Image
-                  src={`${base}/mascot.jpeg`}
-                  alt=""
-                  width={176}
-                  height={176}
-                  className="mx-auto mb-4 size-[88px] rounded-[1.25rem] object-cover object-[center_22%]"
-                />
+                <Ghost mood="sleep" className="mx-auto mb-4 size-[108px]" />
                 <h2 className="text-[1.05rem] font-extrabold leading-8">هنوز درخواستی نداری</h2>
                 <p className="mx-auto mt-1 max-w-sm text-[0.84rem] leading-8 text-muted-foreground">
                   از تب «همه خدمات» یه سرویس انتخاب کن، اولین درخواستت همین‌جا می‌ماند.

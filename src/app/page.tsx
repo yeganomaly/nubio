@@ -1,14 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
+import { Ghost } from "@/components/ghost";
+import { MiniAppDemo } from "@/components/mini-app-demo";
 import { RequestButton } from "@/components/request-button";
 import { ServiceIcon } from "@/components/service-icon";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { SERVICES } from "@/lib/nubio";
-
-const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const SPECIALTIES = ["اتوماسیون", "تولید محتوا", "مدیریت شبکه‌ها", "فروش خودکار", "ایجنت سفارشی"];
 
@@ -133,16 +132,13 @@ export default function HomePage() {
                   className="dot-grid pointer-events-none absolute inset-0 rounded-[2rem] opacity-50"
                   aria-hidden="true"
                 />
-                <div className="hard-shadow relative aspect-square w-[76%] -rotate-2 overflow-hidden rounded-3xl ring-2 ring-white/25">
-                  <Image
-                    src={`${base}/mascot.jpeg`}
-                    alt="کرکتر NUBIO: یه شبح سفید با گونه‌های صورتی"
-                    width={640}
-                    height={640}
-                    priority
-                    className="size-full object-cover"
-                  />
-                </div>
+                <Ghost
+                  mood="idle"
+                  track
+                  float
+                  title="کرکتر NUBIO: یه شبح سفید با گونه‌های صورتی"
+                  className="relative z-[1] size-[88%] drop-shadow-[5px_9px_0_rgba(20,17,43,0.22)]"
+                />
                 <span className="absolute -start-2 top-[9%] z-10 inline-flex -rotate-4 items-center gap-2 whitespace-nowrap rounded-full bg-white px-3.5 py-2 text-[0.72rem] font-bold text-foreground shadow-[4px_4px_0_rgba(20,17,43,0.3)] sm:text-[0.8rem]">
                   <span className="size-2 rounded-full bg-pink" aria-hidden="true" />
                   مینی اپ تلگرامی
@@ -218,29 +214,7 @@ export default function HomePage() {
                   </span>
                 </div>
                 <div className="mt-6 flex justify-start lg:mt-0 lg:justify-center">
-                  <div
-                    aria-hidden="true"
-                    className="w-[230px] max-w-full rotate-3 rounded-3xl bg-white p-3.5 text-foreground shadow-[8px_8px_0_rgba(20,17,43,0.28)]"
-                  >
-                    <div className="mb-3 flex items-center gap-2 border-b border-border pb-2.5 text-[0.65rem] font-bold text-muted-foreground">
-                      <span className="relative size-5 rounded-full bg-primary after:absolute after:inset-1.5 after:rounded-full after:bg-secondary" />
-                      NUBIO Shop
-                    </div>
-                    <div className="flex flex-col gap-2 text-[0.68rem] font-semibold leading-6">
-                      <p className="max-w-[88%] self-start rounded-xl rounded-es-sm bg-muted px-3 py-1.5">
-                        سلام، این محصول موجوده؟
-                      </p>
-                      <p className="max-w-[88%] self-end rounded-xl rounded-ee-sm bg-accent px-3 py-1.5 text-accent-foreground">
-                        بله! ۴۲۹٬۰۰۰ تومان
-                      </p>
-                      <p className="max-w-[88%] self-end rounded-xl rounded-ee-sm bg-accent px-3 py-1.5 text-accent-foreground">
-                        ثبت سفارش
-                      </p>
-                      <span className="mt-0.5 self-end rounded-full bg-primary px-3 py-1.5 text-[0.65rem] font-bold text-white">
-                        پرداخت آنلاین ✓
-                      </span>
-                    </div>
-                  </div>
+                  <MiniAppDemo />
                 </div>
               </article>
 
@@ -395,15 +369,10 @@ export default function HomePage() {
               <Button asChild variant="secondary" size="lg" className="relative z-10 w-full lg:ms-auto lg:w-auto">
                 <Link href="/start">شروع رایگان</Link>
               </Button>
-              <div className="relative z-10 hidden size-[132px] shrink-0 -rotate-6 overflow-hidden rounded-3xl border-[5px] border-white/20 lg:block">
-                <Image
-                  src={`${base}/mascot.jpeg`}
-                  alt=""
-                  width={264}
-                  height={264}
-                  className="size-full object-cover object-[center_22%]"
-                />
-              </div>
+              <Ghost
+                mood="happy"
+                className="relative z-10 hidden size-[144px] shrink-0 -rotate-6 lg:block"
+              />
             </div>
           </div>
         </section>

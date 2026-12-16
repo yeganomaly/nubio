@@ -1,8 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { cn } from "cn";
-
-const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+import { Ghost } from "@/components/ghost";
 
 export function Brand({
   href = "/",
@@ -25,14 +23,7 @@ export function Brand({
           small ? "size-9 rounded-[10px]" : "size-10 rounded-xl"
         )}
       >
-        <Image
-          src={`${base}/mascot.jpeg`}
-          alt=""
-          width={80}
-          height={80}
-          priority
-          className="size-full object-cover object-[center_22%]"
-        />
+        <Ghost className="size-full" />
       </span>
       <span className="flex flex-col gap-1 leading-none">
         <span

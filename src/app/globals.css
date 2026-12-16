@@ -139,6 +139,61 @@
 }
 
 /* one orchestrated page-load sequence — hero only */
+
+/* ---------- NUBIO ghost character ---------- */
+.ghost-body {
+  fill: #f4f2e8;
+  stroke: rgba(20, 17, 43, 0.1);
+  stroke-width: 1.2;
+}
+.ghost-cheek {
+  fill: #ff6fa5;
+}
+.ghost-eye {
+  fill: #1b1730;
+}
+.ghost-shine {
+  fill: #3b3569;
+}
+.ghost-hi {
+  fill: #fff;
+}
+.ghost-line {
+  fill: none;
+  stroke: #1b1730;
+  stroke-linecap: round;
+}
+.ghost-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ghost-blink 5.4s var(--ease-out) infinite;
+}
+@keyframes ghost-blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94.5% { transform: scaleY(0.12); }
+}
+.ghost-bob {
+  animation: ghost-bob 6s ease-in-out infinite;
+}
+@keyframes ghost-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.ghost-dot {
+  animation: ghost-dot 2.4s ease-in-out infinite;
+}
+@keyframes ghost-dot {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2.5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ghost-bob,
+  .ghost-dot,
+  .ghost-blink {
+    animation: none;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
