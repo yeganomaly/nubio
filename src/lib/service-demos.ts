@@ -883,11 +883,11 @@ const SHOW_TILES: DemoSpec = {
   title: "۴ طرح برای برند تو",
   items: [
     { label: "NUBIO", bg: "#f4f2e8", fg: "#14112b", pattern: "dots" },
-    { label: "شبح", bg: "#5a34d7", fg: "#ffffff", pattern: "rings" },
+    { label: "شبح", bg: "#5b42ae", fg: "#ffffff", pattern: "rings" },
     { label: "پاییز", bg: "#ff6fa5", fg: "#14112b", pattern: "stripes" },
     { label: "ایجنت", bg: "#14112b", fg: "#f4f2e8", pattern: "rings" },
-    { label: "N", bg: "#f0ebff", fg: "#5a34d7", pattern: "dots" },
-    { label: "۲۴/۷", bg: "#2a1468", fg: "#ffd6e6", pattern: "stripes" },
+    { label: "N", bg: "#eeeaf7", fg: "#5b42ae", pattern: "dots" },
+    { label: "۲۴/۷", bg: "#2c2358", fg: "#ffd6e6", pattern: "stripes" },
   ],
 };
 

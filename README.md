@@ -72,7 +72,7 @@ NEXT_BASE_PATH=/nubio npm run build
 
 ## تصمیم‌های طراحی و موشن
 
-- توکن‌های معنایی در `src/app/globals.css` (بنفش `#5a34d7`، کرم `#f4f2e8`، صورتی `#ff6fa5`، ink `#14112b`)؛ کنتراست AA برای متن‌ها و وضعیت‌ها.
+- توکن‌های معنایی در `src/app/globals.css` (بنفش ملایم `#5b42ae`، کرم `#f4f2e8`، صورتی `#ff6fa5`، ink `#14112b`)؛ کنتراست AA برای متن‌ها و وضعیت‌ها.
 - یک لحظه موشن هماهنگ در هر صفحه: ریویل هیرو با stagger (CSS keyframes، فقط transform/opacity)؛ تعویض مرحله ویزارد و تب‌ها ۲۲۰ms؛ دیالوگ ۲۰۰ms؛ فیدبک فشردن دکمه ۱۵۰ms با `scale(0.97)`.
 - حرکت‌های hover فقط داخل `@media (hover: hover) and (pointer: fine)`؛ `prefers-reduced-motion` حرکت را حذف و فید را نگه می‌دارد.
 - RTL کامل: `dir="rtl"` روی `html`، `dir="rtl"` روی Radix Tabs، ویژگی‌های منطقی Tailwind (`ps/pe/ms/me/start/end`).
