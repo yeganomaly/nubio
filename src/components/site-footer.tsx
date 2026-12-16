@@ -2,6 +2,7 @@ import { Brand } from "@/components/brand";
 
 const LINKS = [
   { href: "#services", label: "خدمات" },
+  { href: "#catalog", label: "دسته‌بندی‌ها" },
   { href: "#packages", label: "پکیج‌ها" },
   { href: "#how", label: "چطور کار می‌کند؟" },
 ];

@@ -1,9 +1,13 @@
 import {
   BookOpen,
+  Headset,
   MessagesSquare,
   PenLine,
+  ServerCog,
   Share2,
   ShoppingBag,
+  Sparkles,
+  Telescope,
   Wand2,
   Workflow,
   type LucideIcon,
@@ -17,6 +21,10 @@ const ICONS: Record<string, LucideIcon> = {
   messages: MessagesSquare,
   book: BookOpen,
   wand: Wand2,
+  headset: Headset,
+  sparkles: Sparkles,
+  telescope: Telescope,
+  server: ServerCog,
 };
 
 export function ServiceIcon({

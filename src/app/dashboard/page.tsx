@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { Brand } from "@/components/brand";
 import { Ghost } from "@/components/ghost";
 import { RequestButton } from "@/components/request-button";
+import { ServiceCatalog } from "@/components/service-catalog";
 import { ServiceIcon } from "@/components/service-icon";
 import { useSite } from "@/components/site-provider";
 import { Button } from "@/components/ui/button";
@@ -373,6 +374,13 @@ export default function DashboardPage() {
                   </RequestButton>
                 </article>
               ))}
+            </div>
+
+            <div className="mt-10">
+              <div className="mb-5">
+                <h2 className="text-[1.05rem] font-extrabold leading-8">کاتالوگ کامل خدمات</h2>
+              </div>
+              <ServiceCatalog />
             </div>
           </TabsContent>
 

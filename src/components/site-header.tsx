@@ -9,6 +9,7 @@ import { useSite } from "@/components/site-provider";
 
 const NAV = [
   { href: "#services", label: "خدمات" },
+  { href: "#catalog", label: "دسته‌بندی‌ها" },
   { href: "#packages", label: "پکیج‌ها" },
   { href: "#how", label: "چطور کار می‌کند؟" },
 ];

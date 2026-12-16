@@ -3,13 +3,14 @@ import { Check } from "lucide-react";
 import { Ghost } from "@/components/ghost";
 import { MiniAppDemo } from "@/components/mini-app-demo";
 import { RequestButton } from "@/components/request-button";
+import { ServiceCatalog } from "@/components/service-catalog";
 import { ServiceIcon } from "@/components/service-icon";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { SERVICES } from "@/lib/nubio";
 
-const SPECIALTIES = ["اتوماسیون", "تولید محتوا", "مدیریت شبکه‌ها", "فروش خودکار", "ایجنت سفارشی"];
+const SPECIALTIES = ["اتوماسیون", "پاسخگویی هوشمند", "تولید محتوا", "فروش خودکار", "ایجنت دانشی", "دیده‌شدن در AI"];
 
 const STEPS = [
   {
@@ -248,6 +249,22 @@ export default function HomePage() {
                 درخواست مشاوره
               </RequestButton>
             </div>
+          </div>
+        </section>
+
+        {/* Service catalog */}
+        <section id="catalog" className="scroll-mt-24 py-20 md:py-28">
+          <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6">
+            <div className="mb-9 grid gap-4 md:grid-cols-[1.15fr_0.85fr] md:items-end md:gap-12">
+              <h2 className="text-[clamp(1.8rem,3.2vw,2.6rem)] font-black leading-[1.4] tracking-[-0.02em]">
+                یه دسته‌بندی برای هر نیاز
+              </h2>
+              <p className="max-w-sm text-sm leading-8 text-muted-foreground">
+                از جواب دادن به دایرکت تا دیده شدن در پاسخ‌های هوش مصنوعی — هر سرویس رو تکی یا
+                داخل پکیج بگیر.
+              </p>
+            </div>
+            <ServiceCatalog />
           </div>
         </section>
 
