@@ -157,7 +157,7 @@ function RequestForm({
         ثبت درخواست
       </Button>
       <p className="text-center text-xs text-muted-foreground">
-        نمونه: درخواست فقط داخل همین مرورگر ذخیره می‌شود.
+        نمونه: درخواست فقط داخل همین مرورگر ذخیره می‌شه.
       </p>
     </form>
   );

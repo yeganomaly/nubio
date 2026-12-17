@@ -4,31 +4,60 @@ import "./globals.css";
 import { SiteProvider } from "@/components/site-provider";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const siteUrl = "https://yeganomaly.github.io/nubio/";
+
+const title = "NUBIO | آژانس هوش مصنوعی برای اتوماسیون کسب‌وکار و ایجنت هوشمند";
 const description =
-  "اتوماسیون، تولید محتوا، سوشال منیجر، مینی‌اپ تلگرامی و ایجنت‌های اختصاصی — سرویس‌های AI برای کریتورها و کسب و کارها.";
+  "آژانس هوش مصنوعی NUBIO: اتوماسیون کسب‌وکار، ایجنت پاسخگوی دایرکت و واتساپ، مینی‌اپ فروش تلگرامی، تولید محتوا با AI و ایجنت‌های تخصصی مثل ایجنت حقوقی — برای کسب‌وکارها و کریتورها.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yeganomaly.github.io"),
-  title: "NUBIO | آژانس هوش مصنوعی برای کسب و کار و کریتورها",
+  title,
   description,
+  applicationName: "NUBIO",
+  authors: [{ name: "NUBIO", url: siteUrl }],
+  creator: "NUBIO",
+  publisher: "NUBIO",
+  keywords: [
+    "آژانس هوش مصنوعی",
+    "اتوماسیون کسب‌وکار",
+    "ایجنت هوشمند",
+    "ایجنت پاسخگوی دایرکت",
+    "پاسخگویی خودکار مشتری",
+    "مینی‌اپ تلگرامی",
+    "فروش خودکار اینستاگرام",
+    "تولید محتوا با هوش مصنوعی",
+    "ایجنت حقوقی",
+    "چت‌بات فارسی",
+    "NUBIO",
+  ],
+  alternates: {
+    canonical: `${base}/`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
   openGraph: {
     type: "website",
     locale: "fa_IR",
     siteName: "NUBIO",
-    title: "NUBIO | آژانس هوش مصنوعی",
+    url: `${base}/`,
+    title,
     description,
     images: [
       {
         url: `${base}/og.png`,
         width: 1200,
         height: 630,
-        alt: "NUBIO — کارهای تکراریت رو بسپار، با AI جلوتر برو.",
+        alt: "NUBIO — آژانس هوش مصنوعی؛ کارهای تکراریت رو بسپار، با AI جلوتر برو.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NUBIO | آژانس هوش مصنوعی",
+    title,
     description,
     images: [`${base}/og.png`],
   },

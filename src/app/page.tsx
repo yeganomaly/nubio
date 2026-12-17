@@ -11,47 +11,142 @@ import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { SERVICES } from "@/lib/nubio";
 
-const SPECIALTIES = ["اتوماسیون", "پاسخگویی هوشمند", "تولید محتوا", "فروش خودکار", "ایجنت دانشی", "دیده‌شدن در AI"];
-
+const SPECIALTIES = [
+  "اتوماسیون کسب‌وکار",
+  "پاسخگویی هوشمند",
+  "تولید محتوا",
+  "فروش خودکار",
+  "ایجنت دانشی",
+  "دیده‌شدن در AI",
+];
 
 const STEPS = [
   {
-    title: "خودتو معرفی کن",
-    desc: "دو سوال ساده درباره نقش و چالشت — کمتر از ۲ دقیقه.",
+    title: "خودت رو معرفی کن",
+    desc: "دو سؤال کوتاه دربارهٔ نقش و چالش اصلیت؛ کمتر از دو دقیقه طول می‌کشه.",
   },
   {
     title: "پیشنهاد مخصوص تو",
-    desc: "داشبوردت بر اساس جواب‌هایت چیده می‌شود، نه یه لیست عمومی.",
+    desc: "داشبوردت بر اساس همون جواب‌ها چیده می‌شه، نه یه لیست عمومی برای همه.",
   },
   {
-    title: "سرویس رو راه‌اندازی کنیم",
-    desc: "سفارش می‌دی، ما طراحی و اجرا می‌کنیم — تو فقط نتیجه رو می‌بینی.",
+    title: "سرویس رو بسازیم",
+    desc: "درخواستت رو ثبت می‌کنی؛ طراحی و راه‌اندازی با ما، نتیجه رو همون اول می‌بینی.",
   },
 ];
 
 const PACKAGES = [
   {
     name: "شروع",
-    sub: "برای امتحان کردن یه سرویس",
-    features: ["انتخاب ۱ سرویس", "جلسه مشاوره ۳۰ دقیقه‌ای", "پشتیبانی داخل داشبورد"],
+    sub: "برای اینکه یه سرویس رو امتحان کنی",
+    features: ["گزینش ۱ سرویس از کاتالوگ", "جلسهٔ مشاورهٔ ۳۰ دقیقه‌ای", "پشتیبانی داخل داشبورد"],
     subject: "پکیج شروع",
     featured: false,
   },
   {
     name: "رشد",
-    sub: "برای کسب و کارهایی که می‌خوان جلو بزنن",
-    features: ["انتخاب ۳ سرویس", "یک ایجنت سفارشی ساده", "داشبورد و گزارش هفتگی", "پشتیبانی ویژه"],
+    sub: "برای کسب‌وکارهایی که می‌خوان سریع‌تر جلو بزنن",
+    features: [
+      "گزینش ۳ سرویس هماهنگ",
+      "یک ایجنت سفارشی ساده",
+      "داشبورد و گزارش هفتگی",
+      "پشتیبانی ویژه",
+    ],
     subject: "پکیج رشد",
     featured: true,
   },
   {
     name: "همکاری کامل",
-    sub: "وقتی می‌خوای کل عملیات رو واگذار کنی",
-    features: ["تمام سرویس‌ها", "تیم و ایجنت اختصاصی", "استقرار، آموزش و تحویل", "قرارداد و برنامه ماهانه"],
+    sub: "وقتی می‌خوای کل عملیات رو بسپاری",
+    features: [
+      "تمام سرویس‌های کاتالوگ",
+      "تیم و ایجنت اختصاصی",
+      "استقرار، آموزش و تحویل",
+      "قرارداد و برنامهٔ ماهانه",
+    ],
     subject: "پکیج همکاری کامل",
     featured: false,
   },
 ];
+
+const FAQ = [
+  {
+    q: "آژانس هوش مصنوعی NUBIO دقیقاً چه کاری برام انجام می‌ده؟",
+    a: "کارهای تکراری که وقت و انرژی می‌برن رو به ایجنت‌های هوشمند می‌سپاریم: جواب دادن به دایرکت و پیام‌ها، ثبت سفارش، پیگیری لید، تولید محتوا، گزارش گرفتن و… . هر سرویس رو می‌تونی تکی بگیری یا داخل پکیج.",
+  },
+  {
+    q: "چقدر طول می‌کشه تا سرویسم آماده بشه؟",
+    a: "سرویس‌های آماده مثل ایجنت پاسخگوی دایرکت معمولاً ظرف ۴۸ ساعت تا یک هفته راه می‌افتن. پروژه‌های اختصاصی مثل ایجنت حقوقی یا مینی‌اپ تلگرامی بسته به جزئیات، بین یک تا سه هفته زمان می‌برن.",
+  },
+  {
+    q: "ایجنت هوشمند با ربات‌های معمولی چه فرقی داره؟",
+    a: "ربات معمولی فقط به چند کلمهٔ کلیدی جواب می‌ده؛ ایجنت هوشمند از اسناد و اطلاعات خودت یاد می‌گیره، با لحن برندت حرف می‌زنه، گفت‌وگو رو ادامه می‌ده و آخرش به سیستم یا تیمت وصل می‌شه.",
+  },
+  {
+    q: "برای شروع باید اطلاعات فنی داشته باشم؟",
+    a: "نه. فقط از داشبورد به ما می‌گی چی می‌خوای؛ راه‌اندازی، اتصال به اینستاگرام یا تلگرام و تست هم بر عهدهٔ ماست.",
+  },
+  {
+    q: "هزینه‌ها چطور حساب می‌شه؟",
+    a: "هر سرویس قیمت پایهٔ خودش رو داره و پکیج‌ها به‌صرفه‌ترن. بعد از ثبت درخواست، جزئیات کار بررسی می‌شه و قیمت شفاف اعلام می‌شه — بدون هزینهٔ پنهان.",
+  },
+  {
+    q: "اطلاعات و پیام‌های مشتری‌هام امن می‌مونه؟",
+    a: "بله. دسترسی‌ها محدود و مرحله‌به‌مرحله تحویل داده می‌شه و اطلاعات حساس فقط داخل زیرساخت خودت یا زیرساخت اختصاصی پروژه پردازش می‌شه.",
+  },
+  {
+    q: "اگه بعداً بخوام سرویس رو تغییر بدم چی؟",
+    a: "ایجنت‌ها طوری طراحی می‌شن که قابل تغییر و توسعه باشن؛ با یه درخواست در داشبورد، رفتار، لحن یا قابلیت جدید اضافه می‌شه.",
+  },
+];
+
+const SITE = "https://yeganomaly.github.io/nubio/";
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE}#organization`,
+      name: "NUBIO",
+      url: SITE,
+      logo: `${SITE}og.png`,
+      description:
+        "آژانس هوش مصنوعی NUBIO؛ اتوماسیون کسب‌وکار، ایجنت‌های هوشمند، مینی‌اپ تلگرامی و تولید محتوا برای کسب‌وکارها و کریتورها.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}#website`,
+      url: SITE,
+      name: "NUBIO",
+      inLanguage: "fa-IR",
+      publisher: { "@id": `${SITE}#organization` },
+    },
+    {
+      "@type": "ItemList",
+      name: "خدمات آژانس هوش مصنوعی NUBIO",
+      itemListElement: SERVICES.map((s, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Service",
+          name: s.title,
+          description: s.desc,
+          provider: { "@id": `${SITE}#organization` },
+          areaServed: "IR",
+        },
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE}#faq`,
+      mainEntity: FAQ.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ],
+};
 
 export default function HomePage() {
   const featured = SERVICES.find((s) => s.id === "telegram")!;
@@ -59,6 +154,10 @@ export default function HomePage() {
 
   return (
     <div id="landingView">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+      />
       <SiteHeader />
 
       <main id="top">
@@ -72,7 +171,7 @@ export default function HomePage() {
             <div className="max-w-[620px]">
               <span className="reveal inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[0.8rem] font-semibold text-white">
                 <span className="size-2 rounded-full bg-pink" aria-hidden="true" />
-                آژانس هوش مصنوعی برای کسب و کار و کریتورها
+                آژانس هوش مصنوعی برای کسب‌وکارها و کریتورها
               </span>
               <h1
                 className="reveal isolate mt-5 text-[clamp(2.1rem,4vw,3.3rem)] font-black leading-[1.35] tracking-[-0.02em] text-white"
@@ -92,8 +191,8 @@ export default function HomePage() {
                 className="reveal mt-4 max-w-[540px] text-[1.02rem] leading-[2] text-white/75"
                 style={{ animationDelay: "140ms" }}
               >
-                از اتوماسیون کسب و کار و تولید محتوا تا مینی‌اپ تلگرامی و ایجنت مخصوص وکلا. یه تیم AI
-                که هر کاری رو برات راه می‌اندازد — تو فقط بگو چی می‌خوای.
+                از اتوماسیون کسب‌وکار و ایجنت پاسخگوی دایرکت تا مینی‌اپ تلگرامی، تولید محتوا و ایجنت
+                مخصوص وکلا — NUBIO کارهای تکراری رو هوشمند می‌کنه تا تو روی خودت و فروشت تمرکز کنی.
               </p>
               <div
                 className="reveal mt-7 flex flex-wrap items-center gap-2"
@@ -116,7 +215,7 @@ export default function HomePage() {
                 className="reveal mt-7 flex flex-wrap gap-x-5 gap-y-1.5"
                 style={{ animationDelay: "280ms" }}
               >
-                {["ثبت نام در ۲ دقیقه", "بدون کارت بانکی", "پیشنهاد شخصی‌سازی‌شده"].map((t) => (
+                {["ثبت‌نام در دو دقیقه", "بدون کارت بانکی", "پیشنهاد مخصوص خودت"].map((t) => (
                   <li key={t} className="relative ps-3.5 text-[0.8rem] text-white/70">
                     <span
                       className="absolute start-0.5 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-pink"
@@ -165,8 +264,8 @@ export default function HomePage() {
               </h2>
               <div>
                 <p className="max-w-sm text-sm leading-8 text-muted-foreground">
-                  سرویس‌ها رو تکی بگیر یا کنار هم بچین. هر چی خواستی، مستقیم از داشبوردت سفارش
-                  می‌دی.
+                  سرویس‌ها رو تکی بگیر یا با هم بچین. از داشبورد سفارش می‌دی، ما راه‌اندازی
+                  می‌کنیم و نتیجه رو می‌بینی.
                 </p>
                 <a
                   href="#packages"
@@ -220,9 +319,9 @@ export default function HomePage() {
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-ink p-6 text-white sm:px-8">
               <div>
-                <strong className="block text-lg font-extrabold">چیزی تو لیست نبود؟</strong>
+                <strong className="block text-lg font-extrabold">سرویست تو لیست نبود؟</strong>
                 <span className="text-sm text-white/65">
-                  ایجنت سفارشی هم طراحی می‌کنیم؛ از ایده تا اجرا.
+                  هر ایده‌ای که داری رو به یه ایجنت سفارشی تبدیل می‌کنیم؛ از ایده تا اجرا.
                 </span>
               </div>
               <RequestButton subject="ساخت ایجنت سفارشی" variant="secondary">
@@ -237,11 +336,11 @@ export default function HomePage() {
           <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6">
             <div className="mb-9 grid gap-4 md:grid-cols-[1.15fr_0.85fr] md:items-end md:gap-12">
               <h2 className="text-[clamp(1.8rem,3.2vw,2.6rem)] font-black leading-[1.4] tracking-[-0.02em]">
-                یه دسته‌بندی برای هر نیاز
+                هر نیازی، دسته‌بندی خودش رو داره
               </h2>
               <p className="max-w-sm text-sm leading-8 text-muted-foreground">
-                از جواب دادن به دایرکت تا دیده شدن در پاسخ‌های هوش مصنوعی — هر سرویس رو تکی یا
-                داخل پکیج بگیر.
+                از جواب دادن به دایرکت و اتوماسیون تا ایجنت حقوقی و دیده‌شدن در پاسخ‌های هوش
+                مصنوعی؛ هر سرویس رو تکی بردار یا داخل پکیج بذار.
               </p>
             </div>
             <ServiceCatalog />
@@ -256,8 +355,8 @@ export default function HomePage() {
                 تکی بگیر یا پکیجی پیش برو
               </h2>
               <p className="mt-3 text-sm leading-8 text-muted-foreground">
-                همه پکیج‌ها قابل شخصی‌سازی‌اند. بعد از ثبت نام، پیشنهادها بر اساس جواب‌های تو تنظیم
-                می‌شوند.
+                همهٔ پکیج‌ها بر اساس کار خودت تنظیم می‌شن. بعد از ثبت‌نام، پیشنهادها رو با جواب‌های
+                تو هماهنگ می‌کنیم.
               </p>
             </div>
 
@@ -311,7 +410,7 @@ export default function HomePage() {
               ))}
             </div>
             <p className="mt-7 text-center text-xs text-muted-foreground">
-              قیمت‌ها بعد از بررسی جزئیات کار اعلام می‌شود.
+              قیمت نهایی بعد از بررسی جزئیات کار اعلام می‌شه؛ بدون هزینهٔ پنهان.
             </p>
           </div>
         </section>
@@ -321,11 +420,11 @@ export default function HomePage() {
           <div className="mx-auto grid w-full max-w-[1180px] gap-10 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <div>
               <h2 className="text-[clamp(1.8rem,3.2vw,2.6rem)] font-black leading-[1.4] tracking-[-0.02em]">
-                سه قدم، از ثبت نام تا ایجنت آماده
+                سه قدم تا ایجنت آماده
               </h2>
               <p className="mt-4 max-w-sm text-sm leading-8 text-white/65">
-                کارمان ساده است: اول می‌فهمیم کی هستی و چی می‌خوای، بعد دقیقاً همان چیزی رو می‌سازیم
-                که لازم داری.
+                اول می‌فهمیم کی هستی و دقیقاً چی لازم داری؛ بعد همون رو می‌سازیم — نه بیشتر، نه
+                کمتر.
               </p>
               <Button asChild variant="secondary" className="mt-7">
                 <Link href="/start">همین الان شروع کن</Link>
@@ -350,6 +449,42 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* FAQ */}
+        <section id="faq" className="scroll-mt-24 bg-surface py-20 md:py-28">
+          <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6">
+            <div className="mb-10 grid gap-4 md:grid-cols-[1.15fr_0.85fr] md:items-end md:gap-12">
+              <h2 className="text-[clamp(1.8rem,3.2vw,2.6rem)] font-black leading-[1.4] tracking-[-0.02em]">
+                سؤال‌های پرتکرار
+              </h2>
+              <p className="max-w-sm text-sm leading-8 text-muted-foreground">
+                اگه جوابت اینجا نبود، از دکمهٔ «درخواست مشاوره» بپرس؛ سریع جواب می‌گیری.
+              </p>
+            </div>
+
+            <div className="grid gap-3">
+              {FAQ.map((item) => (
+                <details
+                  key={item.q}
+                  className="group rounded-2xl border border-border bg-white px-5 py-4 open:border-primary"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[0.95rem] font-extrabold leading-8 [&::-webkit-details-marker]:hidden">
+                    {item.q}
+                    <span
+                      className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border text-lg font-bold leading-none text-primary transition-transform duration-200 group-open:rotate-45"
+                      aria-hidden="true"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-2.5 max-w-3xl text-[0.86rem] leading-8 text-muted-foreground">
+                    {item.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* CTA */}
         <section className="py-16 md:py-24">
           <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6">
@@ -360,7 +495,7 @@ export default function HomePage() {
                   آماده‌ای؟ بیا اکانتت رو بسازیم.
                 </h2>
                 <p className="mt-3 text-sm leading-8 text-white/80">
-                  بگو کریتوری یا صاحب کسب و کار — بقیه‌اش با ما.
+                  بگو کریتوری یا صاحب کسب‌وکار؛ بقیه‌اش با ما.
                 </p>
               </div>
               <Button asChild variant="secondary" size="lg" className="relative z-10 w-full lg:ms-auto lg:w-auto">

@@ -78,6 +78,14 @@ NEXT_BASE_PATH=/nubio npm run build
 - کاشی‌های آیکون گردش‌کار/متریک/وضعیت سرویس با lucide در `service-demo-kit.tsx` (`nodeTile`، `metricTile`، `statusTile`).
 - نکتهٔ مهم: در `GhostBadge` از padding درصدی (`p-[12%]`) استفاده نکن — نسبت به عرض والد بزرگ می‌شود؛ به‌جای آن `<Ghost className="size-[76%]" />` داخل flex.
 
+## سئو، ساختار داده و متن‌ها
+
+- متادیتای کامل در `src/app/layout.tsx`: عنوان و توضیح هدفمند، `keywords`، canonical، robots و OpenGraph/Twitter با تصویر `og.png`.
+- داده‌های ساخت‌یافته (JSON-LD) در `src/app/page.tsx`: `Organization`، `WebSite`، `ItemList` از `SERVICES` و `FAQPage` (۷ سؤال) — باید هم‌خوان با بخش قابل‌دیدن `#faq` بمانند.
+- بخش `#faq` (آکاردئون `details/summary`، بدون جاوااسکریپت) و لینک آن در NAV هدر/فوتر و `#faq` در منوی موبایل.
+- `public/sitemap.xml` (آدرس‌های `/nubio/` و `/nubio/start/`) و `public/robots.txt`. توجه: robots.txt در مسیر زیرشاخه `/nubio/` خوانده نمی‌شود (robots فقط از ریشهٔ دامنه خوانده می‌شود و ریشه متعلق به سایت شخصی است)؛ برای ایندکس، `sitemap.xml` را در Search Console ثبت کن.
+- لحن متن‌ها: خودمانی و دوم‌شخص مفرد («تو»، «می‌شه/می‌ده»)، بدون جملات کلیشه‌ای؛ برای هماهنگی، «کسب‌وکار» و «مینی‌اپ» با نیم‌فاصله و افعال محاوره‌ای در کل سایت (صفحه اصلی، `nubio.ts`، ثبت‌نام، داشبورد، فوتر) یکدست شده‌اند.
+
 ## تصمیم‌های طراحی و موشن
 
 - توکن‌های معنایی در `src/app/globals.css` (بنفش ملایم `#5b42ae`، کرم `#f4f2e8`، صورتی `#ff6fa5`، ink `#14112b`)؛ کنتراست AA برای متن‌ها و وضعیت‌ها.

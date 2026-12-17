@@ -114,7 +114,7 @@ export default function DashboardPage() {
   const greeting =
     profile.role === "creator"
       ? `ابزارهای مخصوص کریتورها رو برات چیدیم. پلتفرم اصلیت: ${a.platform ?? "—"} — از همین‌جا شروع کن.`
-      : `داشبوردت بر اساس حوزه «${a.field ?? "کسب و کارت"}» تنظیم شد. هر سرویسی خواستی، یه کلیک فاصله است.`;
+      : `داشبوردت بر اساس حوزه «${a.field ?? "کسب‌وکارت"}» تنظیم شد. هر سرویسی خواستی، یه کلیک فاصله است.`;
 
   return (
     <Tabs
@@ -419,7 +419,7 @@ export default function DashboardPage() {
                     <div className="min-w-0">
                       <h2 className="text-[0.98rem] font-extrabold leading-8">{o.subject}</h2>
                       <p className="text-[0.8rem] leading-8 text-muted-foreground">
-                        {o.desc || "جزئیات بیشتری ثبت نشده است."}
+                        {o.desc || "جزئیات بیشتری ثبت نشده."}
                       </p>
                       <p className="mt-1 text-[0.72rem] leading-6 text-muted-foreground">
                         {o.date} · {o.contact}

@@ -39,7 +39,7 @@ const ROLES: {
   },
   {
     id: "business",
-    label: "صاحب کسب و کار",
+    label: "صاحب کسب‌وکار",
     desc: "فروش، اتوماسیون و رشد برندت",
     Icon: Store,
   },
@@ -176,7 +176,7 @@ function StartWizard({ initialProfile }: { initialProfile: Profile | null }) {
                 اول بگو تو کی هستی؟
               </h1>
               <p className="mt-2 text-sm leading-8 text-muted-foreground">
-                دو سوال ساده می‌پرسیم، بعد داشبوردی می‌سازیم مال خودت.
+                دو سؤال کوتاه می‌پرسیم تا داشبوردت دقیقاً مال خودت بشه.
               </p>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -237,7 +237,7 @@ function StartWizard({ initialProfile }: { initialProfile: Profile | null }) {
                 یه کم جزئیات دیگه
               </h1>
               <p className="mt-2 text-sm leading-8 text-muted-foreground">
-                این‌ها رو می‌پرسیم تا پیشنهادهای داخل داشبوردت دقیقاً مال تو باشد.
+                این‌ها رو می‌پرسیم تا پیشنهادهای داشبوردت دقیقاً مال تو باشه.
               </p>
 
               <div className="mt-8 flex flex-col">
@@ -294,7 +294,7 @@ function StartWizard({ initialProfile }: { initialProfile: Profile | null }) {
                 اکانتت رو بساز
               </h1>
               <p className="mt-2 text-sm leading-8 text-muted-foreground">
-                یه نام و ایمیل، و تمام. اطلاعاتت فقط روی همین دستگاه ذخیره می‌شود.
+                یه نام و ایمیل، و تمام. اطلاعاتت فقط روی همین دستگاه ذخیره می‌شه.
               </p>
 
               <form onSubmit={submit} noValidate className="mt-8">
@@ -340,7 +340,7 @@ function StartWizard({ initialProfile }: { initialProfile: Profile | null }) {
                 </div>
 
                 <div className="mt-6 rounded-2xl border border-dashed border-input bg-surface px-5 py-4">
-                  <h2 className="mb-1 text-xs font-extrabold text-primary">خلاصه‌ای که پس زدی</h2>
+                  <h2 className="mb-1 text-xs font-extrabold text-primary">خلاصهٔ جواب‌ها</h2>
                   <p className="text-[0.82rem] leading-8 text-muted-foreground">
                     <b className="text-foreground">نقش:</b> {ROLE_LABEL[role]}
                   </p>
@@ -361,7 +361,7 @@ function StartWizard({ initialProfile }: { initialProfile: Profile | null }) {
                   </Button>
                 </div>
                 <p className="mt-3 text-center text-[0.72rem] text-muted-foreground">
-                  این یه نمونه کار است؛ هیچ اطلاعاتی به سرور ارسال نمی‌شود.
+                  این یه نسخهٔ نمونه‌ست؛ هیچ اطلاعاتی به سرور ارسال نمی‌شه.
                 </p>
               </form>
             </section>

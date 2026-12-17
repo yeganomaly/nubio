@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /nubio/dashboard/
+
+Sitemap: https://yeganomaly.github.io/nubio/sitemap.xml

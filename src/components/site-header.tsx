@@ -14,6 +14,7 @@ const NAV = [
   { href: "#catalog", label: "دسته‌بندی‌ها" },
   { href: "#packages", label: "پکیج‌ها" },
   { href: "#how", label: "چطور کار می‌کند؟" },
+  { href: "#faq", label: "سؤال‌ها" },
 ];
 
 export function SiteHeader() {
