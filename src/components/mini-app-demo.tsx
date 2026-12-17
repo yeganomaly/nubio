@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { RotateCcw } from "lucide-react";
+import { FlatProduct, GhostBadge } from "@/components/flat-art";
 
 type Msg = { id: number; from: "bot" | "user"; text: string };
 
@@ -114,11 +115,20 @@ export function MiniAppDemo() {
         className="w-[250px] max-w-full rotate-2 rounded-3xl bg-white p-3.5 text-foreground shadow-[8px_8px_0_rgba(20,17,43,0.28)]"
       >
         <div className="mb-2.5 flex items-center gap-2 border-b border-border pb-2.5 text-[0.68rem] font-bold text-muted-foreground">
-          <span className="relative size-5 rounded-full bg-primary after:absolute after:inset-1.5 after:rounded-full after:bg-secondary" />
+          <GhostBadge className="size-6 rounded-lg" />
           NUBIO Shop
           <span className="ms-auto rounded-full bg-accent px-2 py-0.5 text-[0.55rem] font-bold text-accent-foreground">
             دموی نمونه
           </span>
+        </div>
+
+        <div className="mb-2.5 flex items-center gap-2 rounded-2xl border border-border bg-surface p-1.5">
+          <FlatProduct kind="hoodie" className="size-10 rounded-xl" />
+          <div className="leading-5">
+            <p className="text-[0.64rem] font-extrabold">هودی NUBIO</p>
+            <p className="text-[0.58rem] text-muted-foreground">۴ سایز · ۴۹۰٬۰۰۰ تومان</p>
+          </div>
+          <span className="ms-auto me-1 size-1.5 rounded-full bg-[#2fbf71]" aria-hidden="true" />
         </div>
 
         <div

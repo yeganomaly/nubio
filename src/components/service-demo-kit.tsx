@@ -2,18 +2,49 @@
 
 import * as React from "react";
 import {
+  Activity,
+  BellRing,
+  Bookmark,
+  Bot,
+  CalendarDays,
+  ChartColumn,
   Check,
   ChevronDown,
+  ClipboardList,
+  Clock,
   Copy,
+  Database,
   FileText,
+  Globe,
+  Inbox,
+  Layers,
   Link2,
-  Phone,
+  ListChecks,
+  Mail,
+  Mic,
+  Package,
   Play,
+  ReceiptText,
   RotateCcw,
   Search,
+  Send,
+  ShoppingCart,
   Sparkles,
+  Table2,
+  UserPlus,
+  Users,
+  Workflow,
   Zap,
 } from "lucide-react";
+import {
+  FlatDocArt,
+  FlatLogo,
+  FlatPageArt,
+  FlatPerson,
+  FlatProduct,
+  GhostBadge,
+  PlatformMark,
+} from "@/components/flat-art";
 import { MiniAppDemo } from "@/components/mini-app-demo";
 import { faNum } from "@/lib/nubio";
 import type { DemoSpec } from "@/lib/service-demos";
@@ -54,6 +85,70 @@ function useLater() {
     const t = window.setTimeout(fn, ms);
     timers.current.push(t);
   }, []);
+}
+
+/* ----------------------------- flat icon tiles ---------------------------- */
+
+const TILE_TONES = [
+  { bg: "bg-accent", fg: "text-primary" },
+  { bg: "bg-[#fde8f0]", fg: "text-[#c2477c]" },
+  { bg: "bg-[#e8f3fd]", fg: "text-[#1f6fb0]" },
+  { bg: "bg-[#fdf3d8]", fg: "text-[#8a6a12]" },
+  { bg: "bg-[#e6f6ec]", fg: "text-[#1c7a43]" },
+] as const;
+
+function nodeTile(label: string, i: number) {
+  let node: React.ReactNode = <Workflow className="size-4" />;
+  if (label.includes("ایمیل") || label.includes("Gmail")) node = <Mail className="size-4" />;
+  else if (label.includes("فرم")) node = <ClipboardList className="size-4" />;
+  else if (label.includes("ورق") || label.includes("CRM")) node = <Table2 className="size-4" />;
+  else if (label.includes("تلگرام") || label.includes("پیام") || label.includes("یادآوری"))
+    node = <Send className="size-4" />;
+  else if (label.includes("اعلان") || label.includes("هشدار")) node = <BellRing className="size-4" />;
+  else if (
+    label.includes("فاکتور") ||
+    label.includes("حساب") ||
+    label.includes("مالی") ||
+    label.includes("هزینه") ||
+    label.includes("پرداخت")
+  )
+    node = <ReceiptText className="size-4" />;
+  else if (label.includes("جلسه") || label.includes("صوت")) node = <Mic className="size-4" />;
+  else if (label.includes("تسک") || label.includes("پروژه")) node = <ListChecks className="size-4" />;
+  else if (label.includes("رزومه") || label.includes("مصاحبه") || label.includes("منابع"))
+    node = <Users className="size-4" />;
+  else if (label.includes("موجودی") || label.includes("انبار")) node = <Package className="size-4" />;
+  else if (label.includes("لید") || label.includes("مشتری")) node = <UserPlus className="size-4" />;
+  else if (label.includes("گزارش") || label.includes("فروش")) node = <ChartColumn className="size-4" />;
+  else if (label.includes("ثبت") || label.includes("API") || label.includes("سیستم"))
+    node = <Database className="size-4" />;
+  else if (label.includes("تقویم") || label.includes("نوبت")) node = <CalendarDays className="size-4" />;
+  else if (label.includes("سفارش") || label.includes("سبد") || label.includes("تخفیف"))
+    node = <ShoppingCart className="size-4" />;
+  else if (label.includes("تشخیص")) node = <Sparkles className="size-4" />;
+  else if (label.includes("پایش") || label.includes("خواندن")) node = <Activity className="size-4" />;
+  const tone = TILE_TONES[i % TILE_TONES.length];
+  return { bg: tone.bg, fg: tone.fg, node };
+}
+
+function metricTile(label: string, i: number) {
+  let node: React.ReactNode = <Activity className="size-3.5" />;
+  if (label.includes("فالوور") || label.includes("پیج")) node = <Users className="size-3.5" />;
+  else if (label.includes("تعامل")) node = <Activity className="size-3.5" />;
+  else if (label.includes("ساعت")) node = <Clock className="size-3.5" />;
+  else if (label.includes("سرویس")) node = <Layers className="size-3.5" />;
+  else if (label.includes("درخواست")) node = <Inbox className="size-3.5" />;
+  else if (label.includes("ذخیره")) node = <Bookmark className="size-3.5" />;
+  const tone = TILE_TONES[(i + 1) % TILE_TONES.length];
+  return { bg: tone.bg, fg: tone.fg, node };
+}
+
+function statusTile(name: string) {
+  let node: React.ReactNode = <Activity className="size-4" />;
+  if (name.includes("سایت")) node = <Globe className="size-4" />;
+  else if (name.includes("ایجنت")) node = <Bot className="size-4" />;
+  else if (name.includes("مینی") || name.includes("تلگرام")) node = <Send className="size-4" />;
+  return node;
 }
 
 /* ---------------------------------- chat ---------------------------------- */
@@ -99,9 +194,7 @@ function ChatDemo({ spec }: { spec: ChatSpec }) {
   return (
     <div className="mx-auto flex w-full max-w-md flex-col">
       <div className="flex items-center gap-2.5 rounded-t-2xl border border-border bg-white px-3.5 py-2.5">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-black text-white">
-          {spec.agent.slice(0, 1)}
-        </span>
+        <GhostBadge className="size-9 rounded-xl" />
         <div className="min-w-0">
           <p className="truncate text-xs font-extrabold leading-5">{spec.agent}</p>
           <p className="truncate text-[0.68rem] text-muted-foreground">{spec.role}</p>
@@ -121,32 +214,38 @@ function ChatDemo({ spec }: { spec: ChatSpec }) {
             key={m.id}
             className={
               m.from === "agent"
-                ? "flex max-w-[86%] flex-col items-start gap-1 self-start"
+                ? "flex max-w-[92%] items-end gap-1.5 self-start"
                 : "flex max-w-[86%] flex-col items-end gap-1 self-end"
             }
           >
-            <span
-              className={
-                m.from === "agent"
-                  ? "rounded-2xl rounded-ss-md border border-border bg-white px-3 py-2 text-[0.76rem] font-semibold leading-6"
-                  : "rounded-2xl rounded-se-md bg-primary px-3 py-2 text-[0.76rem] font-semibold leading-6 text-white"
-              }
-            >
-              {m.text}
-            </span>
-            {m.tag && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-[0.6rem] font-bold text-accent-foreground">
-                <Check className="size-2.5" /> {m.tag}
+            {m.from === "agent" && <GhostBadge className="size-6 rounded-lg" />}
+            <div className={m.from === "agent" ? "flex flex-col items-start gap-1" : "flex flex-col items-end gap-1"}>
+              <span
+                className={
+                  m.from === "agent"
+                    ? "rounded-2xl rounded-ss-md border border-border bg-white px-3 py-2 text-[0.76rem] font-semibold leading-6"
+                    : "rounded-2xl rounded-se-md bg-primary px-3 py-2 text-[0.76rem] font-semibold leading-6 text-white"
+                }
+              >
+                {m.text}
               </span>
-            )}
+              {m.tag && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-[0.6rem] font-bold text-accent-foreground">
+                  <Check className="size-2.5" /> {m.tag}
+                </span>
+              )}
+            </div>
           </div>
         ))}
         {typing && (
-          <span className="flex w-12 items-center justify-center gap-1 self-start rounded-xl rounded-es-sm border border-border bg-white px-2.5 py-2">
-            <i className="size-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:0ms]" />
-            <i className="size-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:120ms]" />
-            <i className="size-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:240ms]" />
-          </span>
+          <div className="flex items-end gap-1.5 self-start">
+            <GhostBadge className="size-6 rounded-lg" />
+            <span className="flex w-12 items-center justify-center gap-1 rounded-xl rounded-es-sm border border-border bg-white px-2.5 py-2">
+              <i className="size-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:0ms]" />
+              <i className="size-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:120ms]" />
+              <i className="size-1.5 animate-bounce rounded-full bg-muted-foreground/60 [animation-delay:240ms]" />
+            </span>
+          </div>
         )}
       </div>
 
@@ -206,8 +305,8 @@ function VoiceDemo({ spec }: { spec: VoiceSpec }) {
   return (
     <div className="mx-auto w-full max-w-md">
       <div className="flex items-center gap-3 rounded-2xl border border-border bg-white p-3.5">
-        <span className="relative flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
-          <Phone className="size-4" />
+        <span className="relative shrink-0">
+          <FlatPerson name={spec.who} className="size-11" />
           {phase === "ringing" && (
             <i className="absolute inset-0 animate-ping rounded-full border border-primary/40" />
           )}
@@ -237,16 +336,27 @@ function VoiceDemo({ spec }: { spec: VoiceSpec }) {
         className="no-scrollbar mt-2 flex h-[190px] flex-col gap-2 overflow-y-auto rounded-2xl border border-border bg-surface p-3"
       >
         {lines.slice(0, step).map((l, i) => (
-          <span
+          <div
             key={i}
-            className={
-              l.who === "agent"
-                ? "max-w-[88%] self-start rounded-2xl rounded-ss-md border border-border bg-white px-3 py-2 text-[0.74rem] font-semibold leading-6"
-                : "max-w-[88%] self-end rounded-2xl rounded-se-md bg-primary px-3 py-2 text-[0.74rem] font-semibold leading-6 text-white"
-            }
+            className={`flex max-w-[92%] items-end gap-1.5 ${
+              l.who === "agent" ? "self-start" : "self-end"
+            }`}
           >
-            {l.text}
-          </span>
+            {l.who === "agent" ? (
+              <GhostBadge className="size-6 rounded-lg" />
+            ) : (
+              <FlatPerson name={spec.who} className="size-6" />
+            )}
+            <span
+              className={
+                l.who === "agent"
+                  ? "rounded-2xl rounded-ss-md border border-border bg-white px-3 py-2 text-[0.74rem] font-semibold leading-6"
+                  : "rounded-2xl rounded-se-md bg-primary px-3 py-2 text-[0.74rem] font-semibold leading-6 text-white"
+              }
+            >
+              {l.text}
+            </span>
+          </div>
         ))}
         {step === 0 && <p className="m-auto text-[0.68rem] text-muted-foreground">تماس در حال برقرار شدن…</p>}
       </div>
@@ -326,6 +436,7 @@ function WorkflowDemo({ spec }: { spec: WorkflowSpec }) {
       <ol className="grid gap-2 sm:grid-cols-2">
         {nodes.map((n, i) => {
           const isDone = i <= step;
+          const tile = nodeTile(n.label, i);
           return (
             <li
               key={n.label}
@@ -339,6 +450,11 @@ function WorkflowDemo({ spec }: { spec: WorkflowSpec }) {
                 }`}
               >
                 {isDone ? <Check className="size-3" /> : faNum(i + 1)}
+              </span>
+              <span
+                className={`flex size-8 shrink-0 items-center justify-center rounded-xl ${tile.bg} ${tile.fg}`}
+              >
+                {tile.node}
               </span>
               <div className="min-w-0">
                 <p className="truncate text-[0.75rem] font-extrabold leading-5">{n.label}</p>
@@ -429,7 +545,8 @@ function DocsDemo({ spec }: { spec: DocsSpec }) {
 
       <div className="mt-3 min-h-[150px]" aria-live="polite">
         {phase === "idle" && (
-          <div className="flex h-[150px] items-center justify-center rounded-2xl border border-dashed border-border bg-white/60 p-4 text-center text-[0.7rem] leading-6 text-muted-foreground">
+          <div className="flex h-[150px] flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-border bg-white/60 p-3 text-center text-[0.7rem] leading-6 text-muted-foreground">
+            <FlatDocArt className="h-[72px] w-auto" />
             یکی از سؤال‌های نمونه رو بزن یا خودت بپرس.
           </div>
         )}
@@ -605,7 +722,8 @@ function CalendarDemo({ spec }: { spec: CalSpec }) {
                         : "border-border bg-white hover:border-primary"
                     }`}
                   >
-                    <span className="flex items-center gap-1 text-[0.58rem] font-bold text-muted-foreground">
+                    <span className="flex items-center gap-1.5 text-[0.58rem] font-bold text-muted-foreground">
+                      <PlatformMark platform={it.platform} className="size-5" />
                       {isDone && <Check className="size-2.5 shrink-0 text-primary" />}
                       {it.platform}
                     </span>
@@ -638,13 +756,21 @@ function StatsDemo({ spec }: { spec: MetricsSpec | TableSpec | FeedSpec | Status
       <div className="mx-auto w-full max-w-lg">
         <p className="mb-2 text-sm font-extrabold">{spec.title}</p>
         <div className="grid grid-cols-3 gap-2">
-          {spec.metrics.map((m) => (
-            <div key={m.label} className="rounded-2xl border border-border bg-white p-2.5">
-              <p className="text-[0.62rem] text-muted-foreground">{m.label}</p>
-              <p className="mt-1 text-base font-black leading-6">{m.value}</p>
-              {m.delta && <p className="mt-0.5 text-[0.6rem] font-bold text-[#1c7a43]">{m.delta}</p>}
-            </div>
-          ))}
+          {spec.metrics.map((m, i) => {
+            const tile = metricTile(m.label, i);
+            return (
+              <div key={m.label} className="rounded-2xl border border-border bg-white p-2.5">
+                <span
+                  className={`mb-1.5 flex size-7 items-center justify-center rounded-lg ${tile.bg} ${tile.fg}`}
+                >
+                  {tile.node}
+                </span>
+                <p className="text-[0.62rem] text-muted-foreground">{m.label}</p>
+                <p className="mt-1 text-base font-black leading-6">{m.value}</p>
+                {m.delta && <p className="mt-0.5 text-[0.6rem] font-bold text-[#1c7a43]">{m.delta}</p>}
+              </div>
+            );
+          })}
         </div>
         <div className="mt-3 flex h-[108px] items-end gap-1.5 rounded-2xl border border-border bg-white p-3">
           {spec.bars.map((b, i) => (
@@ -693,7 +819,14 @@ function StatsDemo({ spec }: { spec: MetricsSpec | TableSpec | FeedSpec | Status
                         ci === 0 ? "font-extrabold" : "text-center font-semibold text-muted-foreground"
                       }`}
                     >
-                      {cell}
+                      {ci === 0 ? (
+                        <span className="flex items-center gap-2">
+                          <FlatLogo name={cell} className="size-6" />
+                          {cell}
+                        </span>
+                      ) : (
+                        cell
+                      )}
                     </td>
                   ))}
                 </tr>
@@ -713,16 +846,17 @@ function StatsDemo({ spec }: { spec: MetricsSpec | TableSpec | FeedSpec | Status
         <ul className="grid gap-2">
           {spec.items.map((it, i) => (
             <li key={i} className="flex gap-2.5 rounded-2xl border border-border bg-white p-3">
-              <i
-                className={`mt-1.5 size-2 shrink-0 rounded-full ${
-                  it.tone === "pos" ? "bg-[#2fbf71]" : it.tone === "neg" ? "bg-pink" : "bg-border"
-                }`}
-              />
+              <PlatformMark platform={it.source} className="size-8" />
               <div className="min-w-0">
                 <div className="mb-0.5 flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-surface px-2 py-0.5 text-[0.58rem] font-bold text-muted-foreground">
                     {it.source}
                   </span>
+                  <i
+                    className={`size-1.5 shrink-0 rounded-full ${
+                      it.tone === "pos" ? "bg-[#2fbf71]" : it.tone === "neg" ? "bg-pink" : "bg-border"
+                    }`}
+                  />
                   <span className="text-[0.58rem] text-muted-foreground">{it.meta}</span>
                 </div>
                 <p className="text-[0.72rem] font-semibold leading-6">{it.text}</p>
@@ -738,22 +872,30 @@ function StatsDemo({ spec }: { spec: MetricsSpec | TableSpec | FeedSpec | Status
     <div className="mx-auto w-full max-w-lg">
       <p className="mb-2 text-sm font-extrabold">{spec.title}</p>
       <div className="grid gap-2 sm:grid-cols-3">
-        {spec.services.map((s) => (
+        {spec.services.map((s, i) => {
+          const tone = TILE_TONES[i % TILE_TONES.length];
+          return (
           <div key={s.name} className="rounded-2xl border border-border bg-white p-3">
             <div className="flex items-center gap-2">
+              <span
+                className={`flex size-8 shrink-0 items-center justify-center rounded-xl ${tone.bg} ${tone.fg}`}
+              >
+                {statusTile(s.name)}
+              </span>
+              <p className="truncate text-[0.72rem] font-extrabold">{s.name}</p>
               <i
-                className={`size-2 shrink-0 rounded-full ${
+                className={`ms-auto size-2 shrink-0 rounded-full ${
                   s.state === "ok" ? "bg-[#2fbf71]" : "bg-[#f2a93b]"
                 }`}
               />
-              <p className="truncate text-[0.72rem] font-extrabold">{s.name}</p>
             </div>
             <p className="mt-1.5 text-base font-black leading-6">
               {s.uptime}
               <span className="ms-1.5 text-[0.58rem] font-semibold text-muted-foreground">آپتایم ۳۰ روز</span>
             </p>
           </div>
-        ))}
+          );
+        })}
       </div>
       <div className="mt-3 flex h-12 items-end gap-1 rounded-2xl border border-border bg-white p-2.5">
         {spec.bars.map((b, i) => (
@@ -891,9 +1033,9 @@ function ShowcaseDemo({
             </button>
             <div className="mt-4 grid grid-cols-3 gap-2">
               {spec.sections.map((s) => (
-                <div key={s} className="rounded-xl border border-dashed border-border p-2">
-                  <i className="mb-1.5 block h-8 rounded-md bg-surface" />
-                  <span className="text-[0.58rem] font-bold text-muted-foreground">{s}</span>
+                <div key={s} className="rounded-xl border border-dashed border-border p-1.5">
+                  <FlatPageArt name={s} className="mb-1.5" />
+                  <span className="block text-[0.58rem] font-bold text-muted-foreground">{s}</span>
                 </div>
               ))}
             </div>
@@ -914,7 +1056,10 @@ function ShowcaseDemo({
       <div className="mx-auto w-full max-w-md">
         <div className="rounded-2xl border border-border bg-white p-4">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-sm font-extrabold">{spec.club}</p>
+            <div className="flex items-center gap-2.5">
+              <GhostBadge className="size-10 rounded-xl" />
+              <p className="text-sm font-extrabold">{spec.club}</p>
+            </div>
             <span className="rounded-full bg-accent px-2.5 py-1 text-[0.62rem] font-bold text-accent-foreground">
               عضویت ماهانه
             </span>
@@ -945,7 +1090,17 @@ function ShowcaseDemo({
     return (
       <div className="mx-auto w-full max-w-md">
         <div className="rounded-2xl border border-border bg-white p-4">
-          <p className="text-sm font-extrabold">{spec.name}</p>
+          <div className="flex items-center gap-2.5">
+            <FlatPerson name={spec.name} className="size-10" />
+            <div>
+              <p className="text-sm font-extrabold">{spec.name}</p>
+              <div className="mt-1 flex items-center gap-1.5">
+                <PlatformMark platform="اینستاگرام" className="size-5" />
+                <PlatformMark platform="یوتیوب" className="size-5" />
+                <PlatformMark platform="تلگرام" className="size-5" />
+              </div>
+            </div>
+          </div>
           <div className="mt-3 grid grid-cols-3 gap-2">
             {spec.stats.map((s) => (
               <div key={s.label} className="rounded-xl bg-surface p-2.5 text-center">
@@ -995,7 +1150,10 @@ function ShowcaseDemo({
           </div>
         ) : (
           <>
-            <p className="text-sm font-extrabold">{spec.product}</p>
+            <div className="flex items-center gap-3">
+              <FlatProduct kind="course" className="size-12" />
+              <p className="text-sm font-extrabold">{spec.product}</p>
+            </div>
             <ul className="mt-3 grid gap-2">
               {spec.bullets.map((b) => (
                 <li key={b} className="flex items-center gap-2 text-[0.74rem] font-semibold">
@@ -1214,9 +1372,7 @@ function InboxDemo({ spec }: { spec: InboxSpec }) {
                 aria-expanded={isOpen}
                 className="flex w-full items-center gap-2.5 p-2.5 text-start"
               >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-accent text-[0.7rem] font-black text-accent-foreground">
-                  {r.brand.slice(0, 1)}
-                </span>
+                <FlatLogo name={r.brand} className="size-8" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[0.76rem] font-extrabold leading-6">{r.brand}</span>
                   <span className="block truncate text-[0.64rem] text-muted-foreground">
