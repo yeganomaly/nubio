@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
+import { DemoProjects } from "@/components/demo-projects";
 import { Ghost } from "@/components/ghost";
 import { HeroOrbit } from "@/components/hero-orbit";
+import { SmartMatch } from "@/components/smart-match";
 import { MiniAppDemo } from "@/components/mini-app-demo";
 import { RequestButton } from "@/components/request-button";
 import { ServiceCatalog } from "@/components/service-catalog";
@@ -253,6 +255,22 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Smart match */}
+        <section id="match" className="scroll-mt-24 py-16 md:py-20">
+          <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6">
+            <div className="mb-8 grid gap-4 md:grid-cols-[1.15fr_0.85fr] md:items-end md:gap-12">
+              <h2 className="text-[clamp(1.8rem,3.2vw,2.6rem)] font-black leading-[1.4] tracking-[-0.02em]">
+                راهکارت رو پیدا کن
+              </h2>
+              <p className="max-w-sm text-sm leading-8 text-muted-foreground">
+                جواب دو سؤال کوتاه، سه سرویس مناسب رو پیش روت می‌ذاره؛ لازم نیست بین ۵۸ گزینه
+                بگردی.
+              </p>
+            </div>
+            <SmartMatch />
+          </div>
+        </section>
+
         {/* Services */}
         <section id="services" className="scroll-mt-24 bg-surface py-20 md:py-28">
           <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6">
@@ -409,8 +427,11 @@ export default function HomePage() {
                 </article>
               ))}
             </div>
-            <p className="mt-7 text-center text-xs text-muted-foreground">
+            <p className="mt-7 text-center text-xs leading-6 text-muted-foreground">
               قیمت نهایی بعد از بررسی جزئیات کار اعلام می‌شه؛ بدون هزینهٔ پنهان.
+              <br />
+              هر پکیج دو مسیر داره: پکیج آماده با محدودهٔ مشخص، یا راهکار اختصاصی که بر اساس نیاز و
+              بودجهٔ خودت ساخته می‌شه.
             </p>
           </div>
         </section>
@@ -446,6 +467,22 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        {/* Demo projects */}
+        <section id="demos" className="scroll-mt-24 py-20 md:py-28">
+          <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6">
+            <div className="mb-10 grid gap-4 md:grid-cols-[1.15fr_0.85fr] md:items-end md:gap-12">
+              <h2 className="text-[clamp(1.8rem,3.2vw,2.6rem)] font-black leading-[1.4] tracking-[-0.02em]">
+                نمونه‌کارهای نمایشی
+              </h2>
+              <p className="max-w-sm text-sm leading-8 text-muted-foreground">
+                سه سناریوی پرتکرار از کسب‌وکارها و کریتورها؛ ببین هر راهکار از چالش تا نتیجه چطور
+                کار می‌کنه.
+              </p>
+            </div>
+            <DemoProjects />
           </div>
         </section>
 

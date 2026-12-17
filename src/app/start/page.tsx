@@ -97,35 +97,42 @@ function TopBar({ step }: { step: number }) {
 
 export default function StartPage() {
   const { hydrated, profile } = useSite();
-
-  if (!hydrated) {
-    return (
-      <div className="flex min-h-screen flex-col bg-background">
-        <TopBar step={1} />
-        <div className="flex flex-1 items-start justify-center px-4 py-8 sm:py-12">
-          <div className="panel-shadow w-full max-w-[760px] rounded-[2rem] border border-border bg-white p-6 sm:p-10 md:p-12">
-            <p className="text-sm text-muted-foreground">در حال آماده‌سازی…</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return <StartWizard initialProfile={profile} />;
+  return <StartWizard hydrated={hydrated} savedProfile={profile} />;
 }
 
-function StartWizard({ initialProfile }: { initialProfile: Profile | null }) {
+function StartWizard({
+  hydrated,
+  savedProfile,
+}: {
+  hydrated: boolean;
+  savedProfile: Profile | null;
+}) {
   const router = useRouter();
   const { saveProfile } = useSite();
 
+  // Step 1 markup is rendered on the server as-is (no "loading" gate); a saved
+  // profile is applied after hydration so SSR and first client render match.
   const [step, setStep] = React.useState<1 | 2 | 3>(1);
-  const [role, setRole] = React.useState<Role | null>(initialProfile?.role ?? null);
-  const [answers, setAnswers] = React.useState<Record<string, string>>(
-    initialProfile?.answers ? { ...initialProfile.answers } : {}
-  );
-  const [name, setName] = React.useState(initialProfile?.name ?? "");
-  const [email, setEmail] = React.useState(initialProfile?.email ?? "");
+  const [role, setRole] = React.useState<Role | null>(null);
+  const [answers, setAnswers] = React.useState<Record<string, string>>({});
+  const [name, setName] = React.useState("");
+  const [email, setEmail] = React.useState("");
   const [errors, setErrors] = React.useState<{ name?: string; email?: string }>({});
+  const [createdAt, setCreatedAt] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (!hydrated || !savedProfile) return;
+    const t = window.setTimeout(() => {
+      setRole((cur) => cur ?? savedProfile.role ?? null);
+      setAnswers((cur) =>
+        Object.keys(cur).length ? cur : { ...(savedProfile.answers ?? {}) }
+      );
+      setName((cur) => cur || savedProfile.name || "");
+      setEmail((cur) => cur || savedProfile.email || "");
+      setCreatedAt(savedProfile.createdAt ?? null);
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, [hydrated, savedProfile]);
 
   const questions = role ? QUESTIONS[role] : [];
   const step2Ready = !!role && questions.every((q) => !!answers[q.id]);
@@ -148,7 +155,7 @@ function StartWizard({ initialProfile }: { initialProfile: Profile | null }) {
       email: email.trim(),
       role,
       answers: { ...answers },
-      createdAt: initialProfile?.createdAt ?? new Date().toISOString(),
+      createdAt: createdAt ?? new Date().toISOString(),
     };
     saveProfile(next);
     toast.success(`اکانتت آماده است، ${next.name}!`);
